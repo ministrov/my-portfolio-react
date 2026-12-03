@@ -124,6 +124,12 @@
 
 /* ───────────────────────── CTA ───────────────────────── */
 
+.about__link::after {
+  position: absolute;
+  content: '';
+  padding: 12px 0;
+}
+
 .about__link-box {
   margin-top: 0.5rem;
 }
