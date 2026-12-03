@@ -1,6 +1,6 @@
 # S05 — Порядок и доступность: план
 
-**Ветка:** `sprint/S05-a11y-debt` · **Статус спринта:** Planning (план 2026-11-27)
+**Ветка:** `sprint/S05-a11y-debt` · **Статус спринта:** In progress (план 2026-11-27, старт 2026-12-03)
 **ТЗ:** [brief.md](brief.md)
 
 ## Цель спринта
@@ -20,27 +20,27 @@
 
 ## Бэклог
 
-| ID      | Задача                                                                | SP  | Исполнитель        | Зависит от | Статус |
-| ------- | --------------------------------------------------------------------- | --- | ------------------ | ---------- | ------ |
-| S05-T01 | Версия 1.4.0: CHANGELOG, `package.json`, тег                          | 1   | Лид                | —          | To do  |
-| S05-T02 | База S05: аудит долгов и доступности                                  | 3   | Лид                | T01        | To do  |
-| S05-T03 | Меню: фокус после «Контактов» и после автозакрытия                    | 2   | Junior             | T02        | To do  |
-| S05-T04 | Фокус и движение: `nav-list`, `ButtonLink`, стрелка `CtaButton`       | 2   | Junior             | T02        | To do  |
-| S05-T05 | Зоны нажатия 44 px: логотип, «Больше обо мне»                         | 2   | Junior             | T02        | To do  |
-| S05-T06 | Списки и озвучка: глобальный `li`, aria-лейблы на `/about`            | 2   | Мидл               | T02        | To do  |
-| S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`         | 3   | Лид                | T02        | To do  |
-| S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                     | 3   | Лид                | T02        | To do  |
-| S05-T09 | `body { min-width }` на 320: убрать прокрутку                         | 1   | Лид                | T02        | To do  |
-| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | To do  |
-| S05-T11 | Декомпозиция `AnimatedBackground`                                     | 3   | Мидл               | T06        | To do  |
-| S05-T12 | Декомпозиция `StickyShowcase`                                         | 5   | Мидл               | T11        | To do  |
-| S05-T13 | Toolchain: eslint 10, замена `serve` / `source-map-explorer`          | 3   | Лид                | T07        | To do  |
-| S05-T14 | motion 14                                                             | 2   | Лид                | T12        | To do  |
-| S05-T15 | Better Stack на `/` и `/about`                                        | 2   | Пользователь + Лид | —          | To do  |
-| S05-T16 | MIME `application/x-javascript` → `text/javascript`                   | 1   | Пользователь + Лид | —          | To do  |
-| S05-T17 | Тесты `utils/debounce`: таймеры                                       | 2   | Junior             | T02        | To do  |
-| S05-T18 | Тест `CopyEmail`: мок буфера обмена                                   | 3   | Junior             | T02        | To do  |
-| S05-T19 | Тест `useProjectsFilter`: первый тест хука                            | 2   | Junior             | T02        | To do  |
+| ID      | Задача                                                                | SP  | Исполнитель        | Зависит от | Статус      |
+| ------- | --------------------------------------------------------------------- | --- | ------------------ | ---------- | ----------- |
+| S05-T01 | Версия 1.4.0: CHANGELOG, `package.json`, тег                          | 1   | Лид                | —          | In progress |
+| S05-T02 | База S05: аудит долгов и доступности                                  | 3   | Лид                | T01        | To do       |
+| S05-T03 | Меню: фокус после «Контактов» и после автозакрытия                    | 2   | Junior             | T02        | To do       |
+| S05-T04 | Фокус и движение: `nav-list`, `ButtonLink`, стрелка `CtaButton`       | 2   | Junior             | T02        | To do       |
+| S05-T05 | Зоны нажатия 44 px: логотип, «Больше обо мне»                         | 2   | Junior             | T02        | To do       |
+| S05-T06 | Списки и озвучка: глобальный `li`, aria-лейблы на `/about`            | 2   | Мидл               | T02        | To do       |
+| S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`         | 3   | Лид                | T02        | To do       |
+| S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                     | 3   | Лид                | T02        | To do       |
+| S05-T09 | `body { min-width }` на 320: убрать прокрутку                         | 1   | Лид                | T02        | To do       |
+| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | To do       |
+| S05-T11 | Декомпозиция `AnimatedBackground`                                     | 3   | Мидл               | T06        | To do       |
+| S05-T12 | Декомпозиция `StickyShowcase`                                         | 5   | Мидл               | T11        | To do       |
+| S05-T13 | Toolchain: eslint 10, замена `serve` / `source-map-explorer`          | 3   | Лид                | T07        | To do       |
+| S05-T14 | motion 14                                                             | 2   | Лид                | T12        | To do       |
+| S05-T15 | Better Stack на `/` и `/about`                                        | 2   | Пользователь + Лид | —          | To do       |
+| S05-T16 | MIME `application/x-javascript` → `text/javascript`                   | 1   | Пользователь + Лид | —          | To do       |
+| S05-T17 | Тесты `utils/debounce`: таймеры                                       | 2   | Junior             | T02        | To do       |
+| S05-T18 | Тест `CopyEmail`: мок буфера обмена                                   | 3   | Junior             | T02        | To do       |
+| S05-T19 | Тест `useProjectsFilter`: первый тест хука                            | 2   | Junior             | T02        | To do       |
 
 Статусы: `To do` → `In progress` → `Review` → `Done`; `Blocked` — всегда с причиной в журнале.
 
@@ -114,3 +114,6 @@
   задачу. `debounce` выбран как защита рефакторингов T07/T11; `CopyEmail` — состояние и
   `aria-live`; `useProjectsFilter` — первый `renderHook`. Аккордеон не взят: `AnimatePresence` в
   jsdom не завершает exit-анимацию, проверка «панель исчезла» нестабильна. Итог спринта 36 → 43 SP.
+- 2026-12-03 — **T01 в работе.** Ветка от `master` после PR #196; до правок `git diff --stat
+origin/master..HEAD` — только `.claude/` (два docs-коммита), код совпадает с выложенной сборкой
+  S04. Работаю на ветке спринта, как в S04-T01.
