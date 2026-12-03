@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-27
+
+The speed sprint S04: the first render carries less code — the English dictionary, the contact section
+and the carousel styles load on demand, the hero title paints with the first frame, and fonts no longer
+shift the page when they swap in; project screenshots are cropped to one card frame and weigh 54 % less;
+the burger is a native button with the same two-phase motion. A round of layout and accessibility fixes,
+210 tests; the site looks the same.
+
 ### Changed
 
 - **The contact section no longer loads before the first paint, though the graph shrank less than planned.** `Contact` — the heaviest part of the home page, with the form and the "4 steps" modal — was imported eagerly and preloaded from `index.html`, its 3.7 kB stylesheet among the render-blocking ones. It is now a `React.lazy` chunk behind its own section error boundary, like "Showcasing" and "Testimonials". Measured on the production build: the first-render graph (the entry script plus every `modulepreload` and stylesheet in `index.html`, gzip) went from 172,551 B / 168.51 kB to 167,599 B / 163.67 kB — **minus 4.84 kB, not the estimated 25–40**: the bundler re-cut chunks and moved 36.4 kB of shared code (`useBodyScrollLock` and `Tag` chunks plus their CSS) into the preloaded graph, so only about 5 kB actually left. What did change: render-blocking CSS fell from 3,681 to 1,769 B, and the form code no longer parses or executes before the first frame. Six Lighthouse runs per page and language on both the old and the new build in one session: home RU FCP 3.57 → 3.64 s, LCP 4.37 → 4.44 s; home EN FCP 3.58 → 3.59 s, LCP 4.22 → 4.25 s — and the unchanged `/about` control moved by up to 0.10 s on its own, so the home deltas sit inside the run-to-run spread. No regression measured and no win either: the home LCP stays bound by TTFB. CLS is 0 in all 24 runs. Page heights on `/` match the S04 baseline to the pixel at six window widths in both languages; "Discuss a project" still lands on the contact heading when clicked on a slow connection before the chunk arrives, because `ScrollToTop` waits for the target; the form keeps working — all four fields validate, the request reaches the transport, and a blocked request shows the error banner. 210 tests unchanged.
