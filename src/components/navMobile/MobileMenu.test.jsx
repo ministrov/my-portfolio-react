@@ -55,6 +55,41 @@ const renderMenu = ({ withContacts = true } = {}) => {
   return { onClose, heading };
 };
 
+/**
+ * Рендерит меню в закрытом состоянии рядом с «бургером» — элементом, который
+ * его открыл, — и первой ссылкой десктопной навигации (запасная цель фокуса).
+ * Позволяет открывать и закрывать меню, не размонтируя дерево.
+ *
+ * @returns {{
+ *   open: Function,
+ *   close: Function,
+ *   burger: HTMLElement,
+ *   desktopLink: HTMLElement,
+ * }} Функции смены состояния и элементы фокуса.
+ */
+const renderClosableMenu = () => {
+  const tree = (isOpen) => (
+    <MemoryRouter>
+      <button type="button" className="nav-mobile__burger">
+        Гамбургер
+      </button>
+      <a className="nav-list__link" href="#about">
+        Обо мне
+      </a>
+      <MobileMenu isOpen={isOpen} onClose={vi.fn()} />
+    </MemoryRouter>
+  );
+
+  const { rerender } = render(tree(false));
+
+  return {
+    open: () => rerender(tree(true)),
+    close: () => rerender(tree(false)),
+    burger: screen.getByRole('button', { name: 'Гамбургер' }),
+    desktopLink: screen.getByRole('link', { name: 'Обо мне' }),
+  };
+};
+
 describe('MobileMenu', () => {
   afterEach(() => {
     reducedMotion.current = false;
@@ -162,6 +197,41 @@ describe('MobileMenu', () => {
 
     await waitFor(() => expect(heading.scrollIntoView).toHaveBeenCalled());
     expect(screen.getByTestId('location')).toHaveTextContent('/no-such-page');
+  });
+
+  it('«Контакты» переводят фокус на заголовок контактов', async () => {
+    const { heading } = renderMenu();
+
+    fireEvent.click(screen.getByRole('link', { name: 'Контакты' }));
+
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+    expect(heading).toHaveAttribute('tabindex', '-1');
+  });
+
+  describe('фокус при закрытии', () => {
+    it('возвращает фокус на элемент, открывший меню, если он ещё виден', () => {
+      const { open, close, burger } = renderClosableMenu();
+
+      // jsdom не считает раскладку: getClientRects всегда пуст. Видимый
+      // бургер имитируется непустым списком прямоугольников.
+      burger.getClientRects = () => [{}];
+
+      burger.focus();
+      open();
+      close();
+
+      expect(document.activeElement).toBe(burger);
+    });
+
+    it('после автозакрытия, когда открывший элемент скрыт, ставит фокус на первую ссылку десктопной навигации', () => {
+      const { open, close, burger, desktopLink } = renderClosableMenu();
+
+      burger.focus();
+      open();
+      close();
+
+      expect(document.activeElement).toBe(desktopLink);
+    });
   });
 
   it('без секции контактов (404) «Контакты» закрывают меню и ведут на главную к контактам', async () => {

@@ -1,6 +1,6 @@
 ---
 name: project-jsdom-test-traps
-description: jsdom traps when testing hero-like components — canvas/ResizeObserver/matchMedia crash useCharWidths/useScrambleText; anchor click schedules a jsdom timer; afterEach order with mounted component
+description: jsdom traps when testing hero-like components — canvas/ResizeObserver/matchMedia crash useCharWidths/useScrambleText; anchor click schedules a jsdom timer; afterEach order; getClientRects is always empty for visibility checks
 metadata:
   type: project
 ---
@@ -12,6 +12,7 @@ metadata:
 - **Клик по `<a href>` в jsdom** пишет «Not implemented: navigation to another Document» и ставит свой таймер: `vi.getTimerCount()` даёт +2 вместо +1. Лечится `document.addEventListener('click', e => e.preventDefault())` — React-обработчик всё равно срабатывает.
 - **Тест «скрытый текст = полная строка» на десктопной ветке пустой:** `useInView` в jsdom всегда `false` → `active` false → глифы равны тексту, и поломка «скрытый текст из глифов» проходит. Ловит только сценарий с `(hover: none)` + fake timers за `delayMs` (или смена языка).
 - `toHaveTextContent('строка')` проверяет вхождение, не равенство — для «строки целиком» сравнивать `textContent` через `toBe`.
+- **`getClientRects()` в jsdom всегда пуст, `offsetParent` — `null`.** Проверка «элемент виден» перед `focus()` (S05-T03: `restoreMenuFocus` в `MobileMenu`) в jsdom считает любой элемент скрытым, и фокус уходит на запасную цель. Тесты, где бургер должен быть виден (`MobileMenu.test.jsx`, `Header.test.jsx`), задают `burger.getClientRects = () => [{}]`; сценарий автозакрытия — `() => []`. Реальная разница видимости (на 800 px у бургера rects 0, на 390 — 1) проверяется только в браузере.
 
 **Why:** каждая из ловушек выглядит как баг компонента или даёт зелёный тест, который не умеет падать.
 **How to apply:** тесты компонентов с `useCharWidths`/`useScrambleText` или ссылками-скачиваниями — сразу подменять все три API и гасить навигацию; умение падать проверять намеренными поломками с резервной копией файла и `cmp` после восстановления. Связано: [[project-hero-traps]].

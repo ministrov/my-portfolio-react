@@ -49,6 +49,12 @@ const getBurger = () =>
  * Рендерит хедер в мобильной раскладке и открывает меню кликом по бургеру.
  * Меню запоминает бургер и вернёт на него фокус при закрытии — как у
  * пользователя, который пришёл к бургеру по Tab.
+ *
+ * jsdom не считает раскладку и всегда отдаёт пустой `getClientRects`, а меню
+ * проверяет видимость цели перед возвратом фокуса. На мобильной ширине бургер
+ * виден, поэтому это имитируется явно.
+ *
+ * @returns {HTMLElement} Бургер, открывший меню.
  */
 const renderWithOpenMenu = () => {
   render(
@@ -58,8 +64,11 @@ const renderWithOpenMenu = () => {
   );
 
   const burger = getBurger();
+  burger.getClientRects = () => [{}];
   burger.focus();
   fireEvent.click(burger);
+
+  return burger;
 };
 
 describe('Header', () => {
@@ -76,15 +85,37 @@ describe('Header', () => {
   });
 
   it('закрывает меню и снимает блокировку скролла, когда раскладка перестаёт быть мобильной', () => {
-    renderWithOpenMenu();
+    const burger = renderWithOpenMenu();
 
     expect(getBurger()).toHaveAttribute('aria-expanded', 'true');
     expect(document.body.style.overflow).toBe('hidden');
 
-    act(() => mediaMock.setMatches(MOBILE_MENU_QUERY, false));
+    act(() => {
+      // При смене раскладки CSS прячет бургер. В jsdom раскладки нет —
+      // скрытое состояние имитируется пустым списком прямоугольников,
+      // иначе меню вернуло бы фокус на невидимую кнопку.
+      burger.getClientRects = () => [];
+      mediaMock.setMatches(MOBILE_MENU_QUERY, false);
+    });
 
     expect(getBurger()).toHaveAttribute('aria-expanded', 'false');
     expect(document.body.style.overflow).toBe('unset');
+  });
+
+  // Фокус на скрытый бургер не встаёт, и без запасной цели он оказался бы
+  // на `body` — так было до S05-T03. Первая ссылка десктопной навигации —
+  // ближайший видимый вход в меню на этой ширине.
+  it('при автозакрытии переводит фокус на первую ссылку десктопной навигации', () => {
+    const burger = renderWithOpenMenu();
+
+    act(() => {
+      burger.getClientRects = () => [];
+      mediaMock.setMatches(MOBILE_MENU_QUERY, false);
+    });
+
+    expect(document.activeElement).toBe(
+      document.querySelector('.nav-list__link')
+    );
   });
 
   // Меню закрывается по клику на пункт и возвращает фокус на бургер — как у
