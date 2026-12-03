@@ -20,27 +20,27 @@
 
 ## Бэклог
 
-| ID      | Задача                                                                | SP  | Исполнитель        | Зависит от | Статус      |
-| ------- | --------------------------------------------------------------------- | --- | ------------------ | ---------- | ----------- |
-| S05-T01 | Версия 1.4.0: CHANGELOG, `package.json`, тег                          | 1   | Лид                | —          | Done        |
-| S05-T02 | База S05: аудит долгов и доступности                                  | 3   | Лид                | T01        | In progress |
-| S05-T03 | Меню: фокус после «Контактов» и после автозакрытия                    | 2   | Junior             | T02        | To do       |
-| S05-T04 | Фокус и движение: `nav-list`, `ButtonLink`, стрелка `CtaButton`       | 2   | Junior             | T02        | To do       |
-| S05-T05 | Зоны нажатия 44 px: логотип, «Больше обо мне»                         | 2   | Junior             | T02        | To do       |
-| S05-T06 | Списки и озвучка: глобальный `li`, aria-лейблы на `/about`            | 2   | Мидл               | T02        | To do       |
-| S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`         | 3   | Лид                | T02        | To do       |
-| S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                     | 3   | Лид                | T02        | To do       |
-| S05-T09 | `body { min-width }` на 320: убрать прокрутку                         | 1   | Лид                | T02        | To do       |
-| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | To do       |
-| S05-T11 | Декомпозиция `AnimatedBackground`                                     | 3   | Мидл               | T06        | To do       |
-| S05-T12 | Декомпозиция `StickyShowcase`                                         | 5   | Мидл               | T11        | To do       |
-| S05-T13 | Toolchain: eslint 10, замена `serve` / `source-map-explorer`          | 3   | Лид                | T07        | To do       |
-| S05-T14 | motion 14                                                             | 2   | Лид                | T12        | To do       |
-| S05-T15 | Better Stack на `/` и `/about`                                        | 2   | Пользователь + Лид | —          | To do       |
-| S05-T16 | MIME `application/x-javascript` → `text/javascript`                   | 1   | Пользователь + Лид | —          | To do       |
-| S05-T17 | Тесты `utils/debounce`: таймеры                                       | 2   | Junior             | T02        | To do       |
-| S05-T18 | Тест `CopyEmail`: мок буфера обмена                                   | 3   | Junior             | T02        | To do       |
-| S05-T19 | Тест `useProjectsFilter`: первый тест хука                            | 2   | Junior             | T02        | To do       |
+| ID      | Задача                                                                | SP  | Исполнитель        | Зависит от | Статус |
+| ------- | --------------------------------------------------------------------- | --- | ------------------ | ---------- | ------ |
+| S05-T01 | Версия 1.4.0: CHANGELOG, `package.json`, тег                          | 1   | Лид                | —          | Done   |
+| S05-T02 | База S05: аудит долгов и доступности                                  | 3   | Лид                | T01        | Done   |
+| S05-T03 | Меню: фокус после «Контактов» и после автозакрытия                    | 2   | Junior             | T02        | To do  |
+| S05-T04 | Фокус и движение: `nav-list`, `ButtonLink`, стрелка `CtaButton`       | 2   | Junior             | T02        | To do  |
+| S05-T05 | Зоны нажатия 44 px: логотип, «Больше обо мне»                         | 2   | Junior             | T02        | To do  |
+| S05-T06 | Списки и озвучка: глобальный `li`, aria-лейблы на `/about`            | 2   | Мидл               | T02        | To do  |
+| S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`         | 3   | Лид                | T02        | To do  |
+| S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                     | 3   | Лид                | T02        | To do  |
+| S05-T09 | `body { min-width }` на 320: убрать прокрутку                         | 1   | Лид                | T02        | To do  |
+| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | To do  |
+| S05-T11 | Декомпозиция `AnimatedBackground`                                     | 3   | Мидл               | T06        | To do  |
+| S05-T12 | Декомпозиция `StickyShowcase`                                         | 5   | Мидл               | T11        | To do  |
+| S05-T13 | Toolchain: eslint 10, замена `serve` / `source-map-explorer`          | 3   | Лид                | T07        | To do  |
+| S05-T14 | motion 14                                                             | 2   | Лид                | T12        | To do  |
+| S05-T15 | Better Stack на `/` и `/about`                                        | 2   | Пользователь + Лид | —          | To do  |
+| S05-T16 | MIME `application/x-javascript` → `text/javascript`                   | 1   | Пользователь + Лид | —          | To do  |
+| S05-T17 | Тесты `utils/debounce`: таймеры                                       | 2   | Junior             | T02        | To do  |
+| S05-T18 | Тест `CopyEmail`: мок буфера обмена                                   | 3   | Junior             | T02        | To do  |
+| S05-T19 | Тест `useProjectsFilter`: первый тест хука                            | 2   | Junior             | T02        | To do  |
 
 Статусы: `To do` → `In progress` → `Review` → `Done`; `Blocked` — всегда с причиной в журнале.
 
@@ -126,3 +126,13 @@
   Проверки: превью `npm run preview` собранной 1.4.0, Chrome из Playwright, 320 / 390 / 1280,
   клавиатура Tab/Enter, эмуляция `prefers-reduced-motion`; по коду — `file:line`. Итоги — в
   `baseline.md`.
+- 2026-12-03 — **T02 Done: все пункты T03–T10 проверены, вердикты в `baseline.md`.** Подтверждены
+  T03 (фокус на бургере и `body`), T04 (чёрное кольцо, `transition: all`, сдвиг стрелки 3 px),
+  T05 (34 px и 20 px), T06 (правило `main.css:284`; имена «Технологический стек» / «Стек
+  технологий»), T07 (smooth при reduce; `typeof window` — 12 в 5 прод-файлах + `setupTests`,
+  `Modal` без проверок; правило включается и уже чисто), T08 (scramble 540 мс; мост смонтирован,
+  видимого бага нет), T09 (`clientWidth` 310, `scrollX` 10), T10 — кроме 404. **Снято:** 404
+  `//{{path}}` (принято ранее, тест) и дубль `body min-width`. **Уточнено в бэклоге:** `main.css:284`,
+  `typeof window` 12/5, плавный контейнер → S06. **Решения:** T06 — точечные `role="list"`;
+  T10 — Picture импортирует общий `style.css`. Кода не меняли. Следующий: T03 (junior) на ветке, T06
+  (мидл) — после подтверждения.
