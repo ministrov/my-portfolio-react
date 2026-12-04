@@ -211,3 +211,9 @@ color, opacity, transform`, `duration: 0.3s`, hover 1 → 0.8 → 1; кольц�
   глобальное правило `main.css:284` не трогать; `about.techAriaLabel` →
   «Технологии, с которыми работаю» / "Technologies I work with", `aboutCapabilities.ariaLabel`
   остаётся «Стек технологий» / "Technology stack".
+- 2026-12-04 — **T06, ревью раунд 1 — Request changes.** Девять списков аудита получили
+  `role="list"`, имена на `/about` разведены, +3 теста (31 файл / 221 тест), lint и build зелёные,
+  высоты Δ0 на `/about` и `/` (1280/390). Не закрыт критерий «`ul`/`ol` сайта»: вне аудита остались
+  шесть списков — `services__list`, `advantages__list`, `faq__list`,
+  `project-card__tools-list`, `projects__filter-list`, `nav-mobile__list`; отправлены агенту в
+  доработку. Safari + VoiceOver — не проверены (нет устройства).
