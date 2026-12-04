@@ -117,7 +117,8 @@ const MobileMenu = ({ isOpen, onClose }) => {
             aria-modal="true"
             aria-label={t('mainNav.ariaLabel')}
           >
-            <ul className="nav-mobile__list">
+            {/* role="list" — list-style: none скрывает список от VoiceOver */}
+            <ul className="nav-mobile__list" role="list">
               {routes.map((route, idx) => (
                 <MenuItem
                   key={route.href}

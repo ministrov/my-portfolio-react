@@ -1,8 +1,15 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import '../../utils/i18n/index'; // инициализирует i18next (язык по умолчанию — ru)
+import i18n from '../../utils/i18n/index'; // инициализирует i18next (язык по умолчанию — ru)
 import About from './About';
+
+// Английский словарь приезжает отдельным чанком (S04-T04), поэтому тест,
+// который читает ресурсы обоих языков, догружает его сам.
+beforeAll(async () => {
+  await i18n.changeLanguage('en');
+  await i18n.changeLanguage('ru');
+});
 
 // Плашки фактов меряют символы через canvas и спрашивают matchMedia — в jsdom
 // нет ни того, ни другого. Тесты про заголовок и пару кнопок, плашки им не
@@ -65,5 +72,54 @@ describe('About', () => {
     expect(
       screen.queryByRole('button', { name: /Обсудить проект/ })
     ).not.toBeInTheDocument();
+  });
+
+  // role="list" — не дубль: при list-style: none (глобально у li в main.css)
+  // Safari с VoiceOver перестаёт объявлять список и число пунктов
+  it('статистика и стек объявлены списком, у стека своё доступное имя', () => {
+    const { container } = renderAbout();
+
+    const stats = container.querySelector('.about__stats');
+    const tech = container.querySelector('.about__tech');
+
+    expect(stats).toHaveAttribute('role', 'list');
+    expect(tech).toHaveAttribute('role', 'list');
+    expect(tech).toHaveAccessibleName('Технологии, с которыми работаю');
+  });
+
+  // Два списка стека на /about читались бы как «список, список» без различия
+  it('стек секции и группа «Мой стек» названы по-разному в RU и EN', () => {
+    ['ru', 'en'].forEach((lng) => {
+      const sectionTech = i18n.getResource(
+        lng,
+        'translation',
+        'about.techAriaLabel'
+      );
+      const capabilities = i18n.getResource(
+        lng,
+        'translation',
+        'aboutCapabilities.ariaLabel'
+      );
+
+      expect(typeof sectionTech).toBe('string');
+      expect(typeof capabilities).toBe('string');
+      expect(sectionTech).not.toBe(capabilities);
+    });
+
+    expect(i18n.getResource('ru', 'translation', 'about.techAriaLabel')).toBe(
+      'Технологии, с которыми работаю'
+    );
+    expect(i18n.getResource('en', 'translation', 'about.techAriaLabel')).toBe(
+      'Technologies I work with'
+    );
+  });
+
+  it('хлебные крошки на /about — список с role="list"', () => {
+    const { container } = renderAbout({ border: true, headingLevel: 1 });
+
+    expect(container.querySelector('.breadcrumbs__list')).toHaveAttribute(
+      'role',
+      'list'
+    );
   });
 });

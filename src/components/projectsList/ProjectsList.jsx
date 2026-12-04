@@ -69,8 +69,10 @@ const ProjectsList = ({ projects = [] }) => {
 
   return (
     <LazyMotion features={domAnimation}>
+      {/* role="list" — list-style: none скрывает список от VoiceOver */}
       <m.ul
         className="projects__list"
+        role="list"
         variants={containerVariants}
         initial="hidden"
         animate="visible"

@@ -108,7 +108,11 @@ describe('MobileMenu', () => {
   it('показывает пункты «Обо мне», «Проекты», «Контакты» в этом порядке', () => {
     renderMenu();
 
-    const links = within(screen.getByRole('list')).getAllByRole('link');
+    const list = screen.getByRole('list');
+    // role="list" — иначе при list-style: none Safari + VoiceOver
+    // не объявляет список
+    expect(list).toHaveAttribute('role', 'list');
+    const links = within(list).getAllByRole('link');
 
     expect(links.map((link) => link.textContent)).toEqual([
       'Обо мне',
