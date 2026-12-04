@@ -105,15 +105,16 @@ const UpButton = ({ isCompact }) => {
   }, [isCompact]);
 
   /**
-   * Плавно скроллит окно к началу страницы.
+   * Скроллит окно к началу страницы: плавно, а при `prefers-reduced-motion`
+   * мгновенно — движение без запроса пользователя нарушало бы WCAG 2.3.3.
    * @private
    */
   const scrollToTop = useCallback(() => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
-  }, []);
+  }, [prefersReducedMotion]);
 
   // Обработчик глобального Escape для скрытия кнопки
   const { handleGlobalKeyDown } = useKeyboardHandlers({
@@ -123,10 +124,6 @@ const UpButton = ({ isCompact }) => {
   });
 
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-
     // Десктоп: дебаунс ограничивает частоту вызовов. Создаётся здесь, а не в
     // useMemo: обработчик читает ref, а при рендере refs читать нельзя.
     if (!isCompact) {

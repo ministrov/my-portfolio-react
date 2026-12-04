@@ -52,6 +52,12 @@ describe('AboutEducation', () => {
       expect(article.parentElement.parentElement).toHaveClass(
         'about-education__education-list'
       );
+      // role="list" — иначе при list-style: none Safari + VoiceOver
+      // не объявляет список
+      expect(article.parentElement.parentElement).toHaveAttribute(
+        'role',
+        'list'
+      );
     });
   });
 

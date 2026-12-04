@@ -185,7 +185,8 @@ const ProjectCard = ({
         <div className="project-card__tools">
           <div className="project-card__skills">
             <h4 className="project-card__tools-title">{t(toolsTitle)}</h4>
-            <ul className="project-card__tools-list">
+            {/* role="list" — list-style: none скрывает список от VoiceOver */}
+            <ul className="project-card__tools-list" role="list">
               {skills.map((skill) => (
                 <Tag key={skill}>{skill}</Tag>
               ))}

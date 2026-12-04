@@ -34,7 +34,9 @@ const Breadcrumbs = ({ items, ...props }) => {
       aria-label={t('breadcrumbs.ariaLabel')}
       {...props}
     >
-      <ol className="breadcrumbs__list">
+      {/* role="list" — при list-style: none (main.css) Safari + VoiceOver
+          не объявляет список */}
+      <ol className="breadcrumbs__list" role="list">
         {items.map((item, index) => (
           <li key={item.id} className="breadcrumbs__item">
             {index > 0 && (

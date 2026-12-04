@@ -59,8 +59,10 @@ const Accordion = () => {
 
   return (
     <LazyMotion features={domAnimation}>
+      {/* role="list" — list-style: none скрывает список от VoiceOver */}
       <m.ul
         className="faq__list"
+        role="list"
         variants={listVariants}
         initial="hidden"
         whileInView="visible"

@@ -36,7 +36,9 @@ const AboutExperience = () => {
             accent={t('heading.experience.accent')}
           />
 
-          <ul className="about-experience__experience-list">
+          {/* role="list" — при list-style: none (main.css) Safari +
+              VoiceOver не объявляет список */}
+          <ul className="about-experience__experience-list" role="list">
             {items.map((item, index) => (
               // Индекс — корректный ключ: массив из словаря не
               // переупорядочивается и не фильтруется, а тексты в нём меняются

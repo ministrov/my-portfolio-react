@@ -36,7 +36,9 @@ const AboutEducation = () => {
             accent={t('heading.education.accent')}
           />
 
-          <ul className="about-education__education-list">
+          {/* role="list" — при list-style: none (main.css) Safari +
+              VoiceOver не объявляет список */}
+          <ul className="about-education__education-list" role="list">
             {items.map((item, index) => (
               // Индекс — корректный ключ: так как массив статичный и не изменяется,
               // элементы списка не удаляются и не добавляются

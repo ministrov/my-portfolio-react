@@ -51,6 +51,12 @@ describe('AboutExperience', () => {
       expect(article.parentElement.parentElement).toHaveClass(
         'about-experience__experience-list'
       );
+      // role="list" — иначе при list-style: none Safari + VoiceOver
+      // не объявляет список
+      expect(article.parentElement.parentElement).toHaveAttribute(
+        'role',
+        'list'
+      );
     });
   });
 
