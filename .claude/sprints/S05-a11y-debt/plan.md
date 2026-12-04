@@ -197,3 +197,8 @@ color, opacity, transform`, `duration: 0.3s`, hover 1 → 0.8 → 1; кольц�
   `advanceTimersByTime(249)` (`debounce.test.js:26-27`) — тест не отличает вызов на 249 от 250;
   `toHaveBeenCalledWith('b')` вместо `toHaveBeenLastCalledWith` (`:62`) — порядок не проверяется.
   Задача на доработке у junior'а.
+- 2026-12-04 — **T17, ревью раунд 2 — Approve.** Оба замечания исправлены:
+  `not.toHaveBeenCalled()` после `advanceTimersByTime(249)` (`debounce.test.js:26-31`) и
+  `toHaveBeenLastCalledWith('b')` (`:65`); тест 2 дополнительно проверяет аргумент одиночного
+  вызова (`:31`). 31 файл / 218 тестов, lint чисто, build 432 ms. Ждёт коммита пользователя, затем
+  закрытие с отметками критериев.
