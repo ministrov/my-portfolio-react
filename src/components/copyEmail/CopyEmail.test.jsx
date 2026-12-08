@@ -38,6 +38,21 @@ describe('CopyEmail', () => {
       screen.getByRole('button', { name: /ministrov2018@gmail\.com/ })
     ).toHaveAttribute('title', 'Скопировано!');
   });
+
+  it('ошибка `writeText`', async () => {
+    writeText.mockRejectedValue(new Error('denied'));
+    render(<CopyEmail email={EMAIL} />);
+    const button = screen.getByRole('button', { name: EMAIL });
+
+    fireEvent.click(button);
+
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText('Скопировано!')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: EMAIL })).toHaveAttribute(
+      'title',
+      'Скопировать email'
+    );
+  });
 });
 
 console.warn(fireEvent, waitFor);
