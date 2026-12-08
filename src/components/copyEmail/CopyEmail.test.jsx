@@ -54,5 +54,3 @@ describe('CopyEmail', () => {
     );
   });
 });
-
-console.warn(fireEvent, waitFor);
