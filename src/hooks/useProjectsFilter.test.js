@@ -41,6 +41,15 @@ describe('useProjectsFilter', () => {
     expect(result.current.state.activeFilter).toBe('All');
     expect(result.current.state.filteredProjects).toHaveLength(8);
   });
-});
 
-console.warn(act, projects);
+  it('исходный массив не мутирован', () => {
+    const { result } = renderHook(() => useProjectsFilter());
+    act(() => {
+      result.current.handleFilterClick('React');
+    });
+
+    expect(projects).toHaveLength(8);
+    expect(result.current.state.filteredProjects).toHaveLength(4);
+    expect(result.current.state.filteredProjects).not.toBe(projects);
+  });
+});
