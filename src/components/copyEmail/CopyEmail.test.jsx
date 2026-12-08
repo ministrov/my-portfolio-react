@@ -46,6 +46,7 @@ describe('CopyEmail', () => {
 
     fireEvent.click(button);
 
+    // даёт отработать catch отклонённого промиса
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
     expect(screen.queryByText('Скопировано!')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: EMAIL })).toHaveAttribute(
