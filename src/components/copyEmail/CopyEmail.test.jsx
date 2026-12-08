@@ -23,6 +23,21 @@ describe('CopyEmail', () => {
     expect(button).toHaveAttribute('title', 'Скопировать email');
     expect(screen.queryByText('Скопировано!')).not.toBeInTheDocument();
   });
+
+  it('успешное копирование', async () => {
+    writeText.mockResolvedValue();
+    render(<CopyEmail email={EMAIL} />);
+    const button = screen.getByRole('button', { name: EMAIL });
+
+    fireEvent.click(button);
+
+    expect(await screen.findByText('Скопировано!')).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(writeText).toHaveBeenCalledWith(EMAIL);
+    expect(
+      screen.getByRole('button', { name: /ministrov2018@gmail\.com/ })
+    ).toHaveAttribute('title', 'Скопировано!');
+  });
 });
 
 console.warn(fireEvent, waitFor);
