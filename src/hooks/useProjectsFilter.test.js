@@ -10,6 +10,21 @@ describe('useProjectsFilter', () => {
     expect(result.current.state.activeFilter).toBe('All');
     expect(result.current.state.filteredProjects).toHaveLength(8);
   });
+
+  it('выбор фильтра React', () => {
+    const { result } = renderHook(() => useProjectsFilter());
+
+    act(() => {
+      result.current.handleFilterClick('React');
+    });
+
+    expect(result.current.state.activeFilter).toBe('React');
+    expect(result.current.state.filteredProjects).toHaveLength(4);
+
+    result.current.state.filteredProjects.forEach((project) => {
+      expect(project.skills).toContain('React');
+    });
+  });
 });
 
 console.warn(act, projects);
