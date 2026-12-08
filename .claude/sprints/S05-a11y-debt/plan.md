@@ -20,27 +20,27 @@
 
 ## Бэклог
 
-| ID      | Задача                                                                | SP  | Исполнитель        | Зависит от | Статус |
-| ------- | --------------------------------------------------------------------- | --- | ------------------ | ---------- | ------ |
-| S05-T01 | Версия 1.4.0: CHANGELOG, `package.json`, тег                          | 1   | Лид                | —          | Done   |
-| S05-T02 | База S05: аудит долгов и доступности                                  | 3   | Лид                | T01        | Done   |
-| S05-T03 | Меню: фокус после «Контактов» и после автозакрытия                    | 2   | Мидл               | T02        | Done   |
-| S05-T04 | Фокус и движение: `nav-list`, `ButtonLink`, стрелка `CtaButton`       | 2   | Junior             | T02        | Done   |
-| S05-T05 | Зоны нажатия 44 px: логотип, «Больше обо мне»                         | 2   | Junior             | T02        | Done   |
-| S05-T06 | Списки и озвучка: глобальный `li`, aria-лейблы на `/about`            | 2   | Мидл               | T02        | Done   |
-| S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`         | 3   | Лид                | T02        | Done   |
-| S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                     | 3   | Лид                | T02        | To do  |
-| S05-T09 | `body { min-width }` на 320: убрать прокрутку                         | 1   | Лид                | T02        | To do  |
-| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | To do  |
-| S05-T11 | Декомпозиция `AnimatedBackground`                                     | 3   | Мидл               | T06        | To do  |
-| S05-T12 | Декомпозиция `StickyShowcase`                                         | 5   | Мидл               | T11        | To do  |
-| S05-T13 | Toolchain: eslint 10, замена `serve` / `source-map-explorer`          | 3   | Лид                | T07        | To do  |
-| S05-T14 | motion 14                                                             | 2   | Лид                | T12        | To do  |
-| S05-T15 | Better Stack на `/` и `/about`                                        | 2   | Пользователь + Лид | —          | To do  |
-| S05-T16 | MIME `application/x-javascript` → `text/javascript`                   | 1   | Пользователь + Лид | —          | To do  |
-| S05-T17 | Тесты `utils/debounce`: таймеры                                       | 2   | Junior             | T02        | Done   |
-| S05-T18 | Тест `CopyEmail`: мок буфера обмена                                   | 3   | Junior             | T02        | To do  |
-| S05-T19 | Тест `useProjectsFilter`: первый тест хука                            | 2   | Junior             | T02        | To do  |
+| ID      | Задача                                                                | SP  | Исполнитель        | Зависит от | Статус      |
+| ------- | --------------------------------------------------------------------- | --- | ------------------ | ---------- | ----------- |
+| S05-T01 | Версия 1.4.0: CHANGELOG, `package.json`, тег                          | 1   | Лид                | —          | Done        |
+| S05-T02 | База S05: аудит долгов и доступности                                  | 3   | Лид                | T01        | Done        |
+| S05-T03 | Меню: фокус после «Контактов» и после автозакрытия                    | 2   | Мидл               | T02        | Done        |
+| S05-T04 | Фокус и движение: `nav-list`, `ButtonLink`, стрелка `CtaButton`       | 2   | Junior             | T02        | Done        |
+| S05-T05 | Зоны нажатия 44 px: логотип, «Больше обо мне»                         | 2   | Junior             | T02        | Done        |
+| S05-T06 | Списки и озвучка: глобальный `li`, aria-лейблы на `/about`            | 2   | Мидл               | T02        | Done        |
+| S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`         | 3   | Лид                | T02        | Done        |
+| S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                     | 3   | Лид                | T02        | To do       |
+| S05-T09 | `body { min-width }` на 320: убрать прокрутку                         | 1   | Лид                | T02        | To do       |
+| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | To do       |
+| S05-T11 | Декомпозиция `AnimatedBackground`                                     | 3   | Мидл               | T06        | To do       |
+| S05-T12 | Декомпозиция `StickyShowcase`                                         | 5   | Мидл               | T11        | To do       |
+| S05-T13 | Toolchain: eslint 10, замена `serve` / `source-map-explorer`          | 3   | Лид                | T07        | To do       |
+| S05-T14 | motion 14                                                             | 2   | Лид                | T12        | To do       |
+| S05-T15 | Better Stack на `/` и `/about`                                        | 2   | Пользователь + Лид | —          | To do       |
+| S05-T16 | MIME `application/x-javascript` → `text/javascript`                   | 1   | Пользователь + Лид | —          | To do       |
+| S05-T17 | Тесты `utils/debounce`: таймеры                                       | 2   | Junior             | T02        | Done        |
+| S05-T18 | Тест `CopyEmail`: мок буфера обмена                                   | 3   | Junior             | T02        | In progress |
+| S05-T19 | Тест `useProjectsFilter`: первый тест хука                            | 2   | Junior             | T02        | To do       |
 
 Статусы: `To do` → `In progress` → `Review` → `Done`; `Blocked` — всегда с причиной в журнале.
 
@@ -233,3 +233,10 @@ color, opacity, transform`, `duration: 0.3s`, hover 1 → 0.8 → 1; кольц�
   (reduced motion, `typeof window`, `react/jsx-no-undef`). Итог: 17 из 43 SP, 8 из 19 задач,
   рабочее дерево чистое. Следующие по порядку: T11 (мидл, разблокирована), T08 (лид),
   T18/T19 (junior).
+- 2026-12-08 — **T18 в работе (junior).** До выдачи сверены факты карточки: `CopyEmail.jsx:20-45`,
+  `useCopyToClipboard.jsx:41-60`, `title` на 29, `aria-live` на 40-42, строки локалей
+  «Скопировать email» / «Скопировано!». **Находка:** `aria-live`-блок лежит внутри кнопки, поэтому
+  после копирования его текст входит в доступное имя — `computeAccessibleName` (jsdom +
+  `dom-accessibility-api`) даёт `"ministrov2018@gmail.comСкопировано!"`. Критерий «имя осталось
+  email» был невыполним; заменён на поиск по имени-регулярке. Вынос live-региона за пределы
+  кнопки — кандидат в S06; в T18 не правим, задача только про тест. Код теста пишет пользователь.
