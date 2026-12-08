@@ -25,6 +25,22 @@ describe('useProjectsFilter', () => {
       expect(project.skills).toContain('React');
     });
   });
+
+  it('возврат на All', () => {
+    const { result } = renderHook(() => useProjectsFilter());
+    act(() => {
+      result.current.handleFilterClick('React');
+    });
+
+    expect(result.current.state.filteredProjects).toHaveLength(4);
+
+    act(() => {
+      result.current.handleFilterClick('All');
+    });
+
+    expect(result.current.state.activeFilter).toBe('All');
+    expect(result.current.state.filteredProjects).toHaveLength(8);
+  });
 });
 
 console.warn(act, projects);
