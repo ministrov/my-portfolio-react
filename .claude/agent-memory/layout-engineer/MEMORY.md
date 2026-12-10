@@ -14,3 +14,4 @@
 - [Playwright media verification](project_playwright_media_verification.md) — screenshots only in .playwright-mcp; hashed URL prefix match; hide 10px scrollbar or heights lie by 100px
 - [Motion transition traps](project_motion_transition_traps.md) — await 2 rAF after click before getAnimations; reduced-motion needs the state selector repeated; scroll lock shifts 10px
 - [AnimatedBackground decomp traps](project_animated_background_decomp.md) — star look depends on exact order of 11 random() draws; parity via injected random; no matchMedia stub after useMediaQuery
+- [StickyShowcase decomp traps](project_sticky_showcase_decomp.md) — motion/react test mock exports only useReducedMotion; rect stub has only top; verify parity via measured continuousIndex, not labelled fraction
