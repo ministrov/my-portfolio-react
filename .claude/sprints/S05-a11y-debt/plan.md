@@ -23,33 +23,34 @@
 
 ## Бэклог
 
-| ID      | Задача                                                                | SP  | Исполнитель        | Зависит от | Статус |
-| ------- | --------------------------------------------------------------------- | --- | ------------------ | ---------- | ------ |
-| S05-T01 | Версия 1.4.0: CHANGELOG, `package.json`, тег                          | 1   | Лид                | —          | Done   |
-| S05-T02 | База S05: аудит долгов и доступности                                  | 3   | Лид                | T01        | Done   |
-| S05-T03 | Меню: фокус после «Контактов» и после автозакрытия                    | 2   | Мидл               | T02        | Done   |
-| S05-T04 | Фокус и движение: `nav-list`, `ButtonLink`, стрелка `CtaButton`       | 2   | Junior             | T02        | Done   |
-| S05-T05 | Зоны нажатия 44 px: логотип, «Больше обо мне»                         | 2   | Junior             | T02        | Done   |
-| S05-T06 | Списки и озвучка: глобальный `li`, aria-лейблы на `/about`            | 2   | Мидл               | T02        | Done   |
-| S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`         | 3   | Лид                | T02        | Done   |
-| S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                     | 3   | Лид                | T02        | Done   |
-| S05-T09 | `body { min-width }` на 320: убрать прокрутку                         | 1   | Лид                | T02        | Done   |
-| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | Done   |
-| S05-T11 | Декомпозиция `AnimatedBackground`                                     | 3   | Мидл               | T06        | Done   |
-| S05-T12 | Декомпозиция `StickyShowcase`                                         | 5   | Мидл               | T11        | Done   |
-| S05-T13 | Toolchain: eslint 10, замена `serve` / `source-map-explorer`          | 3   | Лид                | T07        | To do  |
-| S05-T14 | motion 14                                                             | 2   | Лид                | T12        | To do  |
-| S05-T15 | Better Stack на `/` и `/about`                                        | 2   | Пользователь + Лид | —          | To do  |
-| S05-T16 | MIME `application/x-javascript` → `text/javascript`                   | 1   | Пользователь + Лид | —          | To do  |
-| S05-T17 | Тесты `utils/debounce`: таймеры                                       | 2   | Junior             | T02        | Done   |
-| S05-T18 | Тест `CopyEmail`: мок буфера обмена                                   | 3   | Junior             | T02        | Done   |
-| S05-T19 | Тест `useProjectsFilter`: первый тест хука                            | 2   | Junior             | T02        | Done   |
-| S05-T20 | Web3Forms: домены, аудит env, runbook ротации                         | 2   | Пользователь + Лид | —          | To do  |
-| S05-T21 | hCaptcha на форме обратной связи                                      | 3   | Лид + Пользователь | T20        | To do  |
+| ID      | Задача                                                                 | SP  | Исполнитель        | Зависит от | Статус      |
+| ------- | ---------------------------------------------------------------------- | --- | ------------------ | ---------- | ----------- |
+| S05-T01 | Версия 1.4.0: CHANGELOG, `package.json`, тег                           | 1   | Лид                | —          | Done        |
+| S05-T02 | База S05: аудит долгов и доступности                                   | 3   | Лид                | T01        | Done        |
+| S05-T03 | Меню: фокус после «Контактов» и после автозакрытия                     | 2   | Мидл               | T02        | Done        |
+| S05-T04 | Фокус и движение: `nav-list`, `ButtonLink`, стрелка `CtaButton`        | 2   | Junior             | T02        | Done        |
+| S05-T05 | Зоны нажатия 44 px: логотип, «Больше обо мне»                          | 2   | Junior             | T02        | Done        |
+| S05-T06 | Списки и озвучка: глобальный `li`, aria-лейблы на `/about`             | 2   | Мидл               | T02        | Done        |
+| S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`          | 3   | Лид                | T02        | Done        |
+| S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                      | 3   | Лид                | T02        | Done        |
+| S05-T09 | `body { min-width }` на 320: убрать прокрутку                          | 1   | Лид                | T02        | Done        |
+| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили  | 1   | Лид                | T02        | Done        |
+| S05-T11 | Декомпозиция `AnimatedBackground`                                      | 3   | Мидл               | T06        | Done        |
+| S05-T12 | Декомпозиция `StickyShowcase`                                          | 5   | Мидл               | T11        | Done        |
+| S05-T13 | Toolchain: eslint 10 (отложен), замена `serve` / `source-map-explorer` | 2   | Лид                | T07        | In progress |
+| S05-T14 | motion 14                                                              | 2   | Лид                | T12        | To do       |
+| S05-T15 | Better Stack на `/` и `/about`                                         | 2   | Пользователь + Лид | —          | To do       |
+| S05-T16 | MIME `application/x-javascript` → `text/javascript`                    | 1   | Пользователь + Лид | —          | To do       |
+| S05-T17 | Тесты `utils/debounce`: таймеры                                        | 2   | Junior             | T02        | Done        |
+| S05-T18 | Тест `CopyEmail`: мок буфера обмена                                    | 3   | Junior             | T02        | Done        |
+| S05-T19 | Тест `useProjectsFilter`: первый тест хука                             | 2   | Junior             | T02        | Done        |
+| S05-T20 | Web3Forms: домены, аудит env, runbook ротации                          | 2   | Пользователь + Лид | —          | To do       |
+| S05-T21 | hCaptcha на форме обратной связи                                       | 3   | Лид + Пользователь | T20        | To do       |
 
 Статусы: `To do` → `In progress` → `Review` → `Done`; `Blocked` — всегда с причиной в журнале.
 
-**Итого:** 48 SP (лид — 17, мидл — 12, junior — 11, пользователь — 3, пользователь + лид — 5).
+**Итого:** 47 SP (лид — 16, мидл — 12, junior — 11, пользователь — 3, пользователь + лид — 5).
+T13 уменьшена с 3 до 2 SP: eslint 10 отложен до поддержки в `eslint-plugin-react` (2026-12-10).
 T20 и T21 добавлены 2026-12-10 по требованию владельца (безопасность формы).
 
 ## Порядок выполнения
@@ -409,3 +410,13 @@ color, opacity, transform`, `duration: 0.3s`, hover 1 → 0.8 → 1; кольц�
   закрытии: lint чисто, 36 файлов / 254 теста, build 439 ms. Итог спринта: 15 из 21 задачи,
   35 из 48 SP. Остались T13 → T14 (лид, мажоры), T15/T16 и T20/T21 (внешние: кабинеты
   пользователя).
+- 2026-12-10 — **T13 в работе (лид); eslint 10 отложен решением пользователя.** Исследование:
+  eslint 10.16.0 и `@eslint/js` 10.0.1 доступны, но latest `eslint-plugin-react` 7.37.5
+  (больше года без релиза) объявляет peer `^9.7` и в ESLint 10 вызывает удалённый
+  `context.getFilename()` при `settings.react.version: 'detect'` — наш конфиг; в экосистеме это
+  известная поломка (issue #3977, fix-PR не влит). Обходы (pin версии React, `@eslint/compat`,
+  `legacy-peer-deps`) ломают или ослабляют `npm ci` в CI. `eslint-plugin-react-hooks` 7.1.1 и
+  `react-refresh` 10 поддерживают. **Решение:** eslint 10 — в бэклог до релиза плагина; T13
+  ужата до 2 SP: `serve` → `vite preview` в `npm run prod`, удаление `source-map-explorer` и
+  `npm run analyze` (следов использования нет), снятие `overrides.compression`, обновление
+  README/CLAUDE/`vite.config.js`/CHANGELOG. Спринт: 47 SP (лид — 16).

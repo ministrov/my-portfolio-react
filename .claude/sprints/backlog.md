@@ -197,6 +197,10 @@
 - `overrides.compression` 1.8.2 в `package.json` — убрать, когда `serve` сам поднимет `compression`
   (S03-T04).
 - Крупные версии вне S03: eslint 10, motion 14, vitest 5 (S03, вне scope).
+- **eslint 10 отложен: нет поддержки в `eslint-plugin-react`** (S05-T13, 2026-12-10). Latest
+  плагин 7.37.5 объявляет peer `^9.7` и в ESLint 10 вызывает удалённый `context.getFilename()`
+  при `settings.react.version: 'detect'`; fix-PR не влит. Обходы ломают `npm ci`. Вернуться,
+  когда выйдет релиз плагина с поддержкой ESLint 10; тогда — миграция конфига по `eslint.config.js`.
 
 ## Хостинг и SEO
 
