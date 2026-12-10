@@ -13,3 +13,4 @@
 - [Pill measurement](project_pill_measurement.md) — Chrome 157 matches baseline.md 0 px; flex-item display reads blockified, compare sizes not display
 - [Playwright media verification](project_playwright_media_verification.md) — screenshots only in .playwright-mcp; hashed URL prefix match; hide 10px scrollbar or heights lie by 100px
 - [Motion transition traps](project_motion_transition_traps.md) — await 2 rAF after click before getAnimations; reduced-motion needs the state selector repeated; scroll lock shifts 10px
+- [AnimatedBackground decomp traps](project_animated_background_decomp.md) — star look depends on exact order of 11 random() draws; parity via injected random; no matchMedia stub after useMediaQuery
