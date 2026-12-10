@@ -37,7 +37,7 @@
 | S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили  | 1   | Лид                | T02        | Done   |
 | S05-T11 | Декомпозиция `AnimatedBackground`                                      | 3   | Мидл               | T06        | Done   |
 | S05-T12 | Декомпозиция `StickyShowcase`                                          | 5   | Мидл               | T11        | Done   |
-| S05-T13 | Toolchain: eslint 10 (отложен), замена `serve` / `source-map-explorer` | 2   | Лид                | T07        | Review |
+| S05-T13 | Toolchain: eslint 10 (отложен), замена `serve` / `source-map-explorer` | 2   | Лид                | T07        | Done   |
 | S05-T14 | motion 14                                                              | 2   | Лид                | T12        | To do  |
 | S05-T15 | Better Stack на `/` и `/about`                                         | 2   | Пользователь + Лид | —          | To do  |
 | S05-T16 | MIME `application/x-javascript` → `text/javascript`                    | 1   | Пользователь + Лид | —          | To do  |
@@ -426,3 +426,9 @@ color, opacity, transform`, `duration: 0.3s`, hover 1 → 0.8 → 1; кольц�
   7.0.6 → 7.1.2 патчем (закрывает critical из T01); `/`, `/about` — 200, неизвестный адрес —
   SPA-fallback; lint чисто, 36 файлов / 254 теста, build 415 ms; Prettier чисто; в lock ссылок
   на удалённые пакеты 0. 💡 CI на PR — после пуша. Задача в Review.
+- 2026-12-10 — **T13 Done.** UI не менялся, визуальная проверка не требуется. Критерии отмечены:
+  eslint 10 — заменён решением пользователя (блокер в бэклоге), `npm audit` 0, `npm ci` с нуля
+  зелёный; CI на PR — не проверено до пуша (действие пользователя), local-аналог зелёный.
+  Проверки при закрытии: lint чисто, 36 файлов / 254 теста, build 425 ms. Итог спринта:
+  16 из 21 задачи, 37 из 47 SP. Остались T14 (лид, motion 14), T15/T16 и T20/T21 (внешние:
+  кабинеты пользователя).
