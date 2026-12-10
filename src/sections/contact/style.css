@@ -115,7 +115,7 @@
      поле вычитает столько же. Не min-height: он добавляет «сколько не
      хватает», а на 320 email уже в две строки и 44 px — прибавка 0,
      вычитание 22, и форма уезжает вверх. */
-  .contact__info-item button.copy-email {
+  .contact__info-item .copy-email {
     margin: -11px 0;
     padding: 11px 0;
   }

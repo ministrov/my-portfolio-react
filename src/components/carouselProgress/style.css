@@ -1,6 +1,6 @@
 /* Дорожка индикатора: тонкая линия во всю ширину карусели.
-   Позиционируется родителем (.carousel / .testimonials__swiper-wrap),
-   у которого должен быть position: relative */
+   Позиционируется родителем, у которого должен быть position: relative
+   (в «Отзывах» — .testimonials__player) */
 .carousel-progress {
   position: absolute;
   z-index: 2;
