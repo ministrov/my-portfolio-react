@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Toolchain cleanup: `serve` and `source-map-explorer` are gone.** `npm run prod` builds and serves the static build with Vite's own `vite preview` (http://localhost:4173, SPA fallback included), so the `serve` dev-dependency and the `compression` override it required are removed. `npm run analyze` and `source-map-explorer` are removed too: there is no evidence the script was used in the recent sprints, and `vite build` already prints per-chunk sizes. `build/` still never contains source maps. **eslint 10 stays deferred:** the latest `eslint-plugin-react` (7.37.5) peers stop at ESLint 9 and calls the removed `context.getFilename()` API, so the upgrade waits in the backlog for a plugin release.
+
 ## [1.4.0] - 2026-11-27
 
 The speed sprint S04: the first render carries less code — the English dictionary, the contact section
