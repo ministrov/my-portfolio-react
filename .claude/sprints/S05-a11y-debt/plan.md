@@ -34,7 +34,7 @@
 | S05-T07 | «↑» под reduced motion, `typeof window`, `react/jsx-no-undef`         | 3   | Лид                | T02        | Done   |
 | S05-T08 | i18next без `ToggleLang`, глифы `useScrambleText`                     | 3   | Лид                | T02        | Done   |
 | S05-T09 | `body { min-width }` на 320: убрать прокрутку                         | 1   | Лид                | T02        | Done   |
-| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | Review |
+| S05-T10 | Тексты и мелочи: en.json, 404, selector, комментарий, `<code>`, стили | 1   | Лид                | T02        | Done   |
 | S05-T11 | Декомпозиция `AnimatedBackground`                                     | 3   | Мидл               | T06        | Done   |
 | S05-T12 | Декомпозиция `StickyShowcase`                                         | 5   | Мидл               | T11        | Done   |
 | S05-T13 | Toolchain: eslint 10, замена `serve` / `source-map-explorer`          | 3   | Лид                | T07        | To do  |
@@ -404,3 +404,8 @@ color, opacity, transform`, `duration: 0.3s`, hover 1 → 0.8 → 1; кольц�
   (`picture` 2 = база + override, `image` 3 = база + медиа + override); в JS опечаток нет,
   «purifying systems» на месте. Проверки: lint чисто, 36 файлов / 254 теста, build 435 ms,
   Prettier чисто. Задача в Review, ждёт визуальной проверки пользователя.
+- 2026-12-10 — **T10 Done.** Визуальная проверка пользователем пройдена: `/about` (код),
+  контакты на 390, английские слоганы. Критерии отмечены с доказательствами. Проверки при
+  закрытии: lint чисто, 36 файлов / 254 теста, build 439 ms. Итог спринта: 15 из 21 задачи,
+  35 из 48 SP. Остались T13 → T14 (лид, мажоры), T15/T16 и T20/T21 (внешние: кабинеты
+  пользователя).
