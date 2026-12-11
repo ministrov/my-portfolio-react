@@ -48,7 +48,7 @@
 | S05-T19 | Тест `useProjectsFilter`: первый тест хука                             | 2   | Junior             | T02        | Done               |
 | S05-T20 | Web3Forms: домены, аудит env, runbook ротации                          | 2   | Пользователь + Лид | —          | → S06 (2026-12-11) |
 | S05-T21 | hCaptcha на форме обратной связи                                       | 3   | Лид + Пользователь | T20        | → S06 (2026-12-11) |
-| S05-T22 | Мобилка: форма по референсу, соцсети с подписями, автор в футере       | 5   | Junior             | —          | To do              |
+| S05-T22 | Мобилка: форма по референсу, соцсети с подписями, автор в футере       | 5   | Junior             | —          | In progress        |
 | S05-T23 | `/about`: линии секций и паддинги абзацев                              | 2   | Junior             | —          | To do              |
 
 Статусы: `To do` → `In progress` → `Review` → `Done`; `Blocked` — всегда с причиной в журнале.
@@ -498,3 +498,7 @@ color, opacity, transform`, `duration: 0.3s`, hover 1 → 0.8 → 1; кольц�
   заголовок формы, логотип и копирайт футера. **Отклонения от макета:** плейсхолдер и хинт остаются
   `--color-gray-500` (в макете 2,8–2,9:1, ниже AA), глифы VK/MAX брендовые (контурных нет), ширина
   формы — по контейнеру. Спринт: 46 SP (16 / 12 / 18). Карточка — `tasks/S05-T22.md`.
+- 2026-12-11 — **T22 в работе (junior).** Статус In progress; рабочее дерево чистое, база —
+  `57e30aab`. Файлы: `contact/style.css`, `contactForm/style.css`, `socials/SocialItem.jsx`,
+  `socials/style.css`, `footer/style.css`, `ru.json`, `en.json`. Референс —
+  `images/designer-form-mobile-2026-12-11.png`.
