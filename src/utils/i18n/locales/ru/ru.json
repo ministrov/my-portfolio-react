@@ -454,7 +454,7 @@
   },
   "contactForm": {
     "fields": {
-      "name": { "label": "Ваше имя", "placeholder": "Иван Петров" },
+      "name": { "label": "Ваше имя", "placeholder": "Ваше имя" },
       "email": { "label": "Email", "placeholder": "example@mail.ru" },
       "subject": { "label": "Тема", "placeholder": "Обсудить проект" },
       "message": {

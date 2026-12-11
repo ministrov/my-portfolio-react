@@ -454,7 +454,7 @@
   },
   "contactForm": {
     "fields": {
-      "name": { "label": "Your name", "placeholder": "Ivan Petrov" },
+      "name": { "label": "Your name", "placeholder": "Your name" },
       "email": { "label": "Email", "placeholder": "example@mail.com" },
       "subject": { "label": "Subject", "placeholder": "Discuss a project" },
       "message": {
