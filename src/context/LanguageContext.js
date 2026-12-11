@@ -29,9 +29,10 @@ export const LanguageContext = createContext({
 });
 
 /**
- * Читает контекст языка — и только. Язык i18next не трогает: для
- * переключателя и всего, что должно сменить язык i18next, есть хук-мост
- * `useLanguage` из `hooks/useLanguage.jsx`.
+ * Читает контекст языка — и только. Язык i18next не трогает: смену языка
+ * библиотеке сообщает сам `LanguageProvider`. Хук `useLanguage` из
+ * `hooks/useLanguage.jsx` — тонкое чтение того же контекста для
+ * компонентов-переключателей.
  *
  * @returns {LanguageContextValue} Текущий язык и функция переключения.
  *

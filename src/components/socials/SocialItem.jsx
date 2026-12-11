@@ -38,6 +38,7 @@ const SocialItem = ({ social, variant = 'white', ...rest }) => {
   const { icon, name, path } = social;
   const displayName = SOCIAL_NAME_MAP[name] ?? name;
   const ariaLabel = t('socials.ariaLabel', { name: displayName });
+  const caption = t(`socials.labels.${name}`);
 
   return (
     <li className="socials__item">
@@ -51,6 +52,12 @@ const SocialItem = ({ social, variant = 'white', ...rest }) => {
         {...rest}
       >
         {icon}
+        {/* Подпись видна только в мобильном футере (footer/style.css);
+            доступное имя уже задаёт aria-label ссылки, поэтому она скрыта
+            от скринридеров */}
+        <span className="socials__caption" aria-hidden="true">
+          {caption}
+        </span>
       </a>
     </li>
   );

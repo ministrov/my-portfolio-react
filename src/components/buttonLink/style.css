@@ -10,7 +10,10 @@
   font-weight: 600;
   color: var(--color-blue-700);
   text-decoration: none;
-  transition: all 0.3s ease-in-out;
+  transition:
+    color 0.3s ease-in-out,
+    opacity 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
   cursor: pointer;
   outline: none;
   border: none;

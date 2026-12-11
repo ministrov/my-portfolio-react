@@ -67,8 +67,6 @@
 }
 
 .contact__socials {
-  display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0;
   margin: 0;
@@ -115,7 +113,7 @@
      поле вычитает столько же. Не min-height: он добавляет «сколько не
      хватает», а на 320 email уже в две строки и 44 px — прибавка 0,
      вычитание 22, и форма уезжает вверх. */
-  .contact__info-item button.copy-email {
+  .contact__info-item .copy-email {
     margin: -11px 0;
     padding: 11px 0;
   }
@@ -147,6 +145,13 @@
   .contact__info,
   .contact__form-wrap {
     padding: 1.5rem;
+  }
+
+  .contact__form-wrap {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
   }
 }
 

@@ -101,7 +101,7 @@
     "link": "More about me",
     "photoAlt": "Anton Zhilin — frontend developer",
     "available": "Open to work",
-    "techAriaLabel": "Technology stack",
+    "techAriaLabel": "Technologies I work with",
     "stats": {
       "years": "years exp.",
       "projects": "projects",
@@ -219,7 +219,13 @@
     }
   },
   "socials": {
-    "ariaLabel": "Go to {{name}} (opens in a new tab)"
+    "ariaLabel": "Go to {{name}} (opens in a new tab)",
+    "labels": {
+      "github": "GitHub",
+      "telegram": "Telegram",
+      "vk": "VK",
+      "max": "MAX"
+    }
   },
   "toggleLang": {
     "ariaLabel": "Switch interface language"
@@ -253,7 +259,7 @@
   "projects": {
     "vamvoda": {
       "title": "Vam Voda",
-      "slogan": "A moder water E-Commerce platform",
+      "slogan": "A modern water E-Commerce platform",
       "overview": "The previous site was slow, had clunky product filtering, and wasn't adapted for mobile. I designed and coded all 65 pages mobile-first, built a state-driven component for dynamic catalog filtering, and put together a responsive gallery with Flex/Grid. The site has been live and stable for 9 months — user feedback points to a noticeably smoother, faster, clearer experience that renders correctly on every device.",
       "infoTitle": "Project info",
       "toolsTitle": "Project Tools",
@@ -262,7 +268,7 @@
     },
     "waterdel": {
       "title": "Waterdel",
-      "slogan": "An e-commerce platform for puryfing systems",
+      "slogan": "An e-commerce platform for purifying systems",
       "overview": "The brief was to launch a product showcase for water purifiers fast, with a pleasant, animated feel, on a tight deadline. I designed and built the site from scratch in native HTML, CSS, and JavaScript (ES6), deliberately skipping React and Next.js since they'd have been overkill for that timeline. Every bit of interactivity on the site is hand-written: animated lists, a header progress bar, a testimonials slider. The site drove sales and earned positive feedback — customers said the friendly, clear interface with unobtrusive effects was part of why they bought.",
       "infoTitle": "Project info",
       "toolsTitle": "Project Tools",

@@ -28,10 +28,7 @@ const ScrollToTop = ({ behavior = 'auto', top = 0, left = 0 }) => {
   // мы явно управляем скроллом при смене маршрута в SPA. Отключаем нативное
   // восстановление один раз, чтобы им не «перетягивало» страницу после reload.
   useEffect(() => {
-    if (
-      typeof window !== 'undefined' &&
-      'scrollRestoration' in window.history
-    ) {
+    if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
   }, []);

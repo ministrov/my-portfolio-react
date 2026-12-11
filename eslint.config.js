@@ -11,8 +11,9 @@ import reactRefresh from 'eslint-plugin-react-refresh';
  * `eslint-plugin-react` подключён намеренно узко — только ради понимания JSX:
  * без правила `react/jsx-uses-vars` базовое `no-unused-vars` не видит
  * использование компонентов в разметке и помечает почти каждый импорт мёртвым
- * (в этом проекте — 200 ложных ошибок). Конфиг `jsx-runtime` снимает
- * требование импортировать React: используется новый JSX-трансформ.
+ * (в этом проекте — 200 ложных ошибок), а `react/jsx-no-undef` ловит компонент,
+ * который использован в разметке, но не импортирован. Конфиг `jsx-runtime`
+ * снимает требование импортировать React: используется новый JSX-трансформ.
  *
  * Полный набор `react.configs.flat.recommended` сознательно НЕ включён:
  * его принятие — отдельное решение со своим разбором находок, а не побочный
@@ -43,6 +44,7 @@ export default [
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react/jsx-uses-vars': 'error',
+      'react/jsx-no-undef': 'error',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

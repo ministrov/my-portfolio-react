@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import './style.css';
 
 /**
  * Адаптивное изображение проекта (`<picture>` с брейкпоинтами мобильный/

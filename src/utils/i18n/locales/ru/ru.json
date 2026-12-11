@@ -101,7 +101,7 @@
     "link": "Больше обо мне",
     "photoAlt": "Антон Жилин — фронтенд-разработчик",
     "available": "Открыт к предложениям",
-    "techAriaLabel": "Технологический стек",
+    "techAriaLabel": "Технологии, с которыми работаю",
     "stats": {
       "years": "лет опыта",
       "projects": "проектов",
@@ -219,7 +219,13 @@
     }
   },
   "socials": {
-    "ariaLabel": "Перейти в {{name}} (открывается в новой вкладке)"
+    "ariaLabel": "Перейти в {{name}} (открывается в новой вкладке)",
+    "labels": {
+      "github": "GitHub",
+      "telegram": "Telegram",
+      "vk": "VK",
+      "max": "MAX"
+    }
   },
   "toggleLang": {
     "ariaLabel": "Переключить язык интерфейса"

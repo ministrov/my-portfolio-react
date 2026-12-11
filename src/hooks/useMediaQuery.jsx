@@ -2,11 +2,10 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 /**
  * Проверяет, доступен ли `window.matchMedia` в текущем окружении
- * (его нет при рендере вне браузера и в части тестовых сред).
+ * (в jsdom его нет по умолчанию).
  * @returns {boolean} true, если `matchMedia` можно вызывать.
  */
-const canMatchMedia = () =>
-  typeof window !== 'undefined' && typeof window.matchMedia === 'function';
+const canMatchMedia = () => typeof window.matchMedia === 'function';
 
 /**
  * Значение по умолчанию для рендера вне браузера: запрос считается несовпавшим.

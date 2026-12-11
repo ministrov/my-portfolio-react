@@ -118,9 +118,11 @@
     align-self: center;
     font-size: 0.8125rem;
   }
+}
 
-  /* Кружки 44px, как в макете, — не меньше цели нажатия спринта; иконка
-     уменьшена в той же пропорции, что и кружок */
+/* 769–1024: соцсети в карточке — кружки 44 px, как в макете (не меньше цели
+   нажатия). На ≤ 768 работает общий мобильный вид из socials/style.css */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
   .author-identity .socials__link {
     width: 2.75rem;
     height: 2.75rem;

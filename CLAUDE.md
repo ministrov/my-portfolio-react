@@ -15,12 +15,11 @@ npm run preview  # serve the production build locally
 npm test         # Vitest in watch mode
 npm run test:run # Vitest, single run
 npm run lint     # eslint src
-npm run prod     # build, then serve the static build with `serve -s build`
-npm run analyze  # bundle analysis: builds build-analyze/ with source maps
+npm run prod     # build, then serve the static build with `vite preview` (port 4173)
 ```
 
 - **Lint**: ESLint 9 flat config in `eslint.config.js`. `eslint-plugin-react` is wired narrowly — only `jsx-runtime` plus the `react/jsx-uses-vars` rule, because without it the base `no-unused-vars` does not see components used in JSX and reports ~200 false positives. The full `react.configs.flat.recommended` is deliberately **not** enabled.
-- **`analyze` and source maps**: `npm run analyze` builds its own copy into `build-analyze/` (git-ignored) with `--sourcemap`, and `build/` never contains `.map` files, so the deploy artifact cannot leak the source. The reasoning is written down in `vite.config.js`.
+- **Source maps**: `build/` never contains `.map` files, so the deploy artifact cannot leak the source. There is no bundle-analysis script since S05-T13 (`source-map-explorer` removed): to inspect a bundle, build by hand with `vite build --sourcemap --outDir <dir>`. The reasoning is written down in `vite.config.js`.
 - **CI**: `.github/workflows/ci.yml` runs `npm ci`, `npm run lint`, `npm run test:run` and `npm run build` on Node 24, with no secrets — a build without `VITE_WEB3FORMS_KEY` still passes. It runs on every PR to `master`, every push to `master` and every push to `sprint/**`. `master` is protected by a GitHub ruleset: merge needs a green "Lint, test, build" check and a merge commit (squash and rebase would drop version tags out of the history).
 - **Run a single test**: `npm test -- <pattern>` (e.g. `npm test -- projectsReduce`).
 - Tests live next to the file under test as `*.test.js`/`*.test.jsx` — 30 files, 207 tests as of 2026-11-25. They cover the code that carries logic: the projects reducer, the language resolver and `LanguageProvider` under StrictMode (see below), the contact form (Web3Forms transport, `useContactForm` hook, the whole form in four states), the error boundary with its chunk-reload guard, and components whose rendering follows state. Markup-only UI is not tested, and full coverage is not a gate.
@@ -49,8 +48,8 @@ A failed chunk load — typically a tab opened before a deploy asking for a hash
 
 **Language switching** is a two-layer system — understand both before touching it:
 
-1. `context/LanguageProvider.jsx` owns the `lang` state, syncing it to the `?lang=` URL param (via `hooks/useUrlParams.jsx`) and persisting to `localStorage` under `preferredLang`. It does **not** talk to i18next, and it exports only the component. The context object and its read-only hook `useLanguageContext` live in `context/LanguageContext.js`: a file that also exports non-components breaks Fast Refresh, and `react-refresh/only-export-components` warns about it.
-2. `hooks/useLanguage.jsx` — the only `useLanguage` — reads the context and runs `i18n.changeLanguage(lang)` in an effect. This is the bridge that actually swaps i18next's active language; `ToggleLang` uses it. Where only the language code is needed (`useSeoMeta`), read `useLanguageContext` instead, so i18next isn't switched from every consumer. Allowed values come from the `LANGUAGES` enum in `const/index.jsx`.
+1. `context/LanguageProvider.jsx` owns the `lang` state, syncing it to the `?lang=` URL param (via `hooks/useUrlParams.jsx`), persisting to `localStorage` under `preferredLang`, and running `i18n.changeLanguage(lang)` in an effect. **The bridge to i18next lives here** (S05-T08): the provider always mounts, so a language switch reaches the library even when `ToggleLang` is not in the tree. It exports only the component. The context object and its read-only hook `useLanguageContext` live in `context/LanguageContext.js`: a file that also exports non-components breaks Fast Refresh, and `react-refresh/only-export-components` warns about it.
+2. `hooks/useLanguage.jsx` — the only `useLanguage` — is a **thin reader** of the context (`lang`, `toggleLang`); `ToggleLang` uses it. It does not touch i18next. Where only the language code is needed (`useSeoMeta`), read `useLanguageContext` directly. Allowed values come from the `LANGUAGES` enum in `const/index.jsx`.
 
 **The initial language is resolved synchronously**, before first render, by `resolveInitialLang()` in `src/utils/lang.js` — precedence `?lang=` → `localStorage` → `ru`. That one resolver feeds **both** the i18next bootstrap (`utils/i18n/index.js`) and `LanguageProvider`'s initial state, so the two layers always start in agreement. Do not reintroduce an effect that restores the language after mount: the previous version raced its own save-to-`localStorage` effect and, under StrictMode, reset the user's choice back to `ru`. `utils/lang.test.js` guards the resolver, `context/LanguageProvider.test.jsx` the provider under StrictMode.
 

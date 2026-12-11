@@ -7,7 +7,12 @@ import './style.css';
  * @returns {JSX.Element} Элемент списка услуг
  */
 const ServicesList = ({ children }) => {
-  return <ul className="services__list">{children}</ul>;
+  // role="list" — list-style: none скрывает список от VoiceOver
+  return (
+    <ul className="services__list" role="list">
+      {children}
+    </ul>
+  );
 };
 
 export default ServicesList;

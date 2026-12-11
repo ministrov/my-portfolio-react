@@ -201,6 +201,72 @@
   }
 }
 
+@media screen and (max-width: 768px) {
+  .contact-form__form {
+    gap: 2rem;
+  }
+
+  .contact-form__label {
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--color-gray-900);
+  }
+
+  .contact-form__required-mark {
+    color: var(--color-gray-900);
+  }
+
+  .contact-form__input,
+  .contact-form__textarea {
+    padding: 0 0 0.75rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #cfd7e1;
+    border-radius: 0;
+  }
+
+  /* Фокус и ошибка меняют только цвет линии — оболочка поля остаётся
+     прозрачной, тени и рамки боксов на мобилке нет */
+  .contact-form__input:focus,
+  .contact-form__textarea:focus {
+    background: transparent;
+    border-bottom: 2px solid var(--color-blue-700);
+    box-shadow: none;
+  }
+
+  .contact-form__group--error .contact-form__input,
+  .contact-form__group--error .contact-form__textarea {
+    background: transparent;
+    border-bottom-color: var(--color-red-500);
+  }
+
+  .contact-form__group--error .contact-form__input:focus,
+  .contact-form__group--error .contact-form__textarea:focus {
+    box-shadow: none;
+  }
+
+  .contact-form__required-hint {
+    margin: 0;
+    text-align: left;
+  }
+
+  .contact-form__submit {
+    min-height: 48px;
+    margin-top: -0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .contact-form__submit-icon {
+    order: -1;
+    font-size: 1.25rem;
+  }
+}
+
 /* При «уменьшить движение» самолётик не летает. Пульсация прозрачности
    остаётся сознательно: это единственный признак того, что отправка идёт,
    то есть цикл здесь обязательный, а не декоративный — правило «бесконечное
