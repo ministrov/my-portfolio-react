@@ -219,7 +219,13 @@
     }
   },
   "socials": {
-    "ariaLabel": "Перейти в {{name}} (открывается в новой вкладке)"
+    "ariaLabel": "Перейти в {{name}} (открывается в новой вкладке)",
+    "labels": {
+      "github": "GitHub",
+      "telegram": "Telegram",
+      "vk": "VK",
+      "max": "MAX"
+    }
   },
   "toggleLang": {
     "ariaLabel": "Переключить язык интерфейса"
@@ -448,7 +454,7 @@
   },
   "contactForm": {
     "fields": {
-      "name": { "label": "Ваше имя", "placeholder": "Ваше имя" },
+      "name": { "label": "Ваше имя", "placeholder": "Иван Петров" },
       "email": { "label": "Email", "placeholder": "example@mail.ru" },
       "subject": { "label": "Тема", "placeholder": "Обсудить проект" },
       "message": {

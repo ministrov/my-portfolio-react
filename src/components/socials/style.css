@@ -85,6 +85,12 @@
   transition-duration: 0.1s;
 }
 
+/* Подпись под иконкой: по умолчанию скрыта, включается только в мобильном
+   футере (layouts/footer/style.css) */
+.socials__caption {
+  display: none;
+}
+
 /* Улучшение для touch-устройств */
 @media (hover: none) and (pointer: coarse) {
   .socials__link:hover {
