@@ -50,50 +50,9 @@
     margin-left: 0;
   }
 
-  /* Мобильный футер: иконки без кружков, подписи под ними (референс
-     2026-12-11). Ряд — четыре равные колонки по центру, зона нажатия
-     не меньше 44 px */
+  /* Мобильный футер: ряд по центру. Ширину и вид иконок задаёт общий
+     мобильный стиль соцсетей — socials/style.css (T24) */
   .main-footer__list {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.5rem;
-    width: 100%;
-    max-width: 18rem;
     justify-self: center;
-  }
-
-  .main-footer__list .socials__item {
-    justify-content: center;
-  }
-
-  .main-footer__list .socials__link,
-  .main-footer__list .socials__link--blue {
-    flex-direction: column;
-    gap: 0.25rem;
-    width: auto;
-    height: auto;
-    min-width: 44px;
-    min-height: 44px;
-    margin: 0;
-    padding: 0.25rem;
-    font-size: 22px;
-    line-height: 1;
-    color: var(--color-blue-700);
-    background: none;
-    border-radius: 0;
-  }
-
-  /* MAX — цветной брендовый SVG, в кобальт не перекрашивается */
-  .main-footer__list .socials__link img {
-    width: 22px;
-    height: 22px;
-  }
-
-  .main-footer__list .socials__caption {
-    display: block;
-    font-size: 0.75rem;
-    line-height: 1.2;
-    font-weight: 500;
-    color: var(--color-blue-700);
   }
 }

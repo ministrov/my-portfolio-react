@@ -160,7 +160,9 @@
 }
 /* ───────────────────────── Адаптивность ───────────────────────── */
 
-@media screen and (max-width: 1024px) {
+/* 769–1024: запас вокруг иконок для цели нажатия. На ≤ 768 раскладку и
+   зону нажатия задаёт общий мобильный вид из socials/style.css */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
   .author-card .socials {
     gap: 1rem;
   }

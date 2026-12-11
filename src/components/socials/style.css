@@ -99,9 +99,55 @@
 }
 
 @media screen and (max-width: 768px) {
+  /* Общий мобильный вид всех списков (T24): четыре равные колонки,
+     иконка с подписью, без кружков. Цвет — по поверхности: кобальт на
+     светлых, белый на тёмной IDE-карточке */
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 18rem;
+    margin-inline: auto;
+  }
+
+  .socials__item {
+    justify-content: center;
+  }
+
+  .socials__link,
   .socials__link--blue {
-    font-size: 28px;
-    line-height: 34px;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: auto;
+    height: auto;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0.25rem 0;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--color-white);
+    background: none;
+    border-radius: 0;
+  }
+
+  .socials__link--blue {
+    color: var(--color-blue-700);
+  }
+
+  /* MAX — цветной брендовый SVG, в кобальт не перекрашивается */
+  .socials__link img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .socials__caption {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    font-weight: 500;
+    color: inherit;
   }
 }
 
