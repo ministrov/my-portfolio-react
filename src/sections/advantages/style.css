@@ -181,6 +181,29 @@
     padding-bottom: 4rem;
     border-radius: 16px;
   }
+
+  /* Мобилка — как форма в T22: карточка снята, строки лежат прямо на фоне
+     страницы и разделены линией цвета полей формы (#cfd7e1) */
+  .advantages__list {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .advantages__item:not(:last-child) {
+    border-bottom-color: #cfd7e1;
+  }
+
+  /* Плитка под иконкой — часть карточки: без неё иконка остаётся голой,
+     как соцсети в мобильных рядах T24 */
+  .advantages__item-img {
+    width: auto;
+    height: auto;
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+  }
 }
 
 @media screen and (max-width: 568px) {
