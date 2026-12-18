@@ -15,7 +15,12 @@ import './style.css';
  * </AdvantagesList>
  */
 const AdvantagesList = ({ children }) => {
-  return <ul className="advantages__list">{children}</ul>;
+  // role="list" — list-style: none скрывает список от VoiceOver
+  return (
+    <ul className="advantages__list" role="list">
+      {children}
+    </ul>
+  );
 };
 
 export default memo(AdvantagesList);

@@ -12,6 +12,33 @@ import cvPdf from '../../assets/pdfs/my-cv.pdf';
 import MenuItem, { MenuItemFrame } from './MenuItem';
 
 /**
+ * Возвращает фокус на элемент, открывший меню, либо на запасную цель, если
+ * тот уже скрыт.
+ *
+ * `focus()` на скрытом элементе — молчаливый no-op, и фокус остался бы на
+ * `body`: так происходит при автозакрытии, когда окно расширили за 767 px и
+ * CSS спрятал бургер. Признак видимости — непустой `getClientRects()`:
+ * `offsetParent` для этого не годится (у `position: fixed` он всегда `null`,
+ * даже когда элемент виден), а `display: none` не оставляет ни одного
+ * прямоугольника.
+ *
+ * Запасная цель — первая ссылка десктопной навигации: на этой ширине это
+ * единственный видимый вход в меню, и клавиатурный пользователь продолжает
+ * с навигации, а не с `body`. На мобильной ширине бургер виден, и фокус
+ * возвращается к нему, как раньше.
+ *
+ * @param {HTMLElement|null} element - Элемент, на котором был фокус до открытия меню.
+ */
+const restoreMenuFocus = (element) => {
+  if (element instanceof HTMLElement && element.getClientRects().length > 0) {
+    element.focus({ preventScroll: true });
+    return;
+  }
+
+  document.querySelector('.nav-list__link')?.focus({ preventScroll: true });
+};
+
+/**
  * Анимированное мобильное меню-оверлей.
  *
  * Состав сверху вниз: маршруты из `routes`, пункт «Контакты», затем
@@ -32,10 +59,11 @@ import MenuItem, { MenuItemFrame } from './MenuItem';
  * станет группой, дал бы вложенную группу с двойной озвучкой.
  *
  * При открытии переносит фокус в меню, при закрытии возвращает его
- * на элемент, который меню открыл (обычно кнопку-гамбургер) — иначе
- * `aria-modal="true"` вводит в заблуждение вспомогательные технологии,
- * которые считают остальную страницу неактивной, а фокус туда всё
- * ещё может попасть.
+ * на элемент, который меню открыл (обычно кнопку-гамбургер); если тот уже
+ * скрыт — на первую ссылку десктопной навигации (см. `restoreMenuFocus`).
+ * Иначе `aria-modal="true"` вводит в заблуждение вспомогательные
+ * технологии, которые считают остальную страницу неактивной, а фокус туда
+ * всё ещё может попасть.
  *
  * @component
  * @param {Object} props - Свойства компонента.
@@ -58,11 +86,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
     lastFocusedRef.current = document.activeElement;
     menuRef.current?.focus();
 
-    return () => {
-      if (lastFocusedRef.current instanceof HTMLElement) {
-        lastFocusedRef.current.focus();
-      }
-    };
+    return () => restoreMenuFocus(lastFocusedRef.current);
   }, [isOpen]);
 
   // Сначала закрываем меню, затем переход к контактам — хук откладывает его
@@ -93,7 +117,8 @@ const MobileMenu = ({ isOpen, onClose }) => {
             aria-modal="true"
             aria-label={t('mainNav.ariaLabel')}
           >
-            <ul className="nav-mobile__list">
+            {/* role="list" — list-style: none скрывает список от VoiceOver */}
+            <ul className="nav-mobile__list" role="list">
               {routes.map((route, idx) => (
                 <MenuItem
                   key={route.href}

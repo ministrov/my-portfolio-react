@@ -86,6 +86,9 @@ describe('ResumeCard', () => {
     // У каждого этапа свой список; пункты — listitem в своём списке
     const lists = screen.getAllByRole('list');
     expect(lists).toHaveLength(2);
+    // role="list" — иначе при list-style: none Safari + VoiceOver
+    // не объявляет список
+    lists.forEach((list) => expect(list).toHaveAttribute('role', 'list'));
     expect(within(lists[0]).getAllByRole('listitem')).toHaveLength(3);
     expect(within(lists[1]).getAllByRole('listitem')).toHaveLength(2);
     expect(

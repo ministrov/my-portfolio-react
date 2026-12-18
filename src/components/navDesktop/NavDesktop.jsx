@@ -45,7 +45,9 @@ const NavDesktop = () => {
 
   return (
     <nav className="nav-main" aria-label={t('mainNav.ariaLabel')}>
-      <ul className="nav-list">
+      {/* role="list" — при list-style: none (main.css) Safari + VoiceOver
+          не объявляет список */}
+      <ul className="nav-list" role="list">
         {routes.map(({ href, title }) => (
           <li key={href} className="nav-list__item">
             <NavItem href={href} label={t(title)} />

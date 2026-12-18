@@ -45,6 +45,13 @@
     gap: 1rem;
   }
 
+  .main-footer__author {
+    display: block;
+    margin-left: 0;
+  }
+
+  /* Мобильный футер: ряд по центру. Ширину и вид иконок задаёт общий
+     мобильный стиль соцсетей — socials/style.css (T24) */
   .main-footer__list {
     justify-self: center;
   }

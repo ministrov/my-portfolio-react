@@ -42,6 +42,9 @@ describe('AboutCapabilities', () => {
       expect([...group.children].map((el) => el.tagName)).toEqual(['DT', 'DD']);
 
       const list = within(group.children[1]).getByRole('list');
+      // role="list" — иначе при list-style: none Safari + VoiceOver
+      // не объявляет список
+      expect(list).toHaveAttribute('role', 'list');
       expect(
         within(list)
           .getAllByRole('listitem')

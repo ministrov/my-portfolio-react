@@ -1,4 +1,5 @@
 import { useMemo, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useUrlParams } from '../hooks/useUrlParams';
 import { resolveInitialLang } from '../utils/lang';
 import { LANGUAGES, LOCAL_STORAGE_KEY } from '../const';
@@ -7,6 +8,8 @@ import { LanguageContext } from './LanguageContext';
 /**
  * Провайдер контекста языка.
  * Управляет состоянием языка через URL-параметр 'lang' с сохранением выбора в localStorage.
+ * Здесь же — мост к i18next: при смене языка провайдер вызывает `i18n.changeLanguage`,
+ * поэтому переключение не зависит от того, смонтирован ли `ToggleLang`.
  * Значение контекста мемоизировано для оптимизации производительности.
  * Сам контекст и хук чтения `useLanguageContext` — в `./LanguageContext.js`.
  *
@@ -33,6 +36,16 @@ export function LanguageProvider({ children }) {
   // язык к 'ru'. Рефа эту гонку лишь маскировала, глуша второй прогон.
   // Синхронное разрешение убирает и эффект, и гонку целиком.
   const [lang, setLang] = useUrlParams('lang', resolveInitialLang());
+  const { i18n } = useTranslation();
+
+  // Мост к i18next: активный язык библиотеки следует за языком контекста.
+  // Живёт в провайдере, а не в хуке-читателе, потому что провайдер монтируется
+  // всегда: смена языка дойдёт до i18next, даже если в дереве нет ToggleLang.
+  // changeLanguage асинхронный (словарь en подгружается отдельным чанком),
+  // поэтому переключение интерфейса дожидается загрузки словаря.
+  useEffect(() => {
+    i18n.changeLanguage(lang);
+  }, [lang, i18n]);
 
   // Сохранение языка в localStorage при изменении
   useEffect(() => {

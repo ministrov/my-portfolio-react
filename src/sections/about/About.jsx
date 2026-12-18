@@ -75,8 +75,10 @@ const About = ({
           <div className="about__right">
             <AboutStory />
 
-            {/* Статистика — чипы с ключевыми фактами */}
-            <ul className="about__stats" ref={statsRef}>
+            {/* Статистика — чипы с ключевыми фактами.
+                role="list" — при list-style: none (main.css) Safari +
+                VoiceOver не объявляет список */}
+            <ul className="about__stats" ref={statsRef} role="list">
               {ABOUT_STATS.map(({ number, labelKey }, index) => (
                 <AboutStat
                   key={labelKey}
@@ -91,8 +93,12 @@ const About = ({
               ))}
             </ul>
 
-            {/* Технологический стек — теги */}
-            <ul className="about__tech" aria-label={t('about.techAriaLabel')}>
+            {/* Технологический стек — теги; role="list" — см. статистику выше */}
+            <ul
+              className="about__tech"
+              aria-label={t('about.techAriaLabel')}
+              role="list"
+            >
               {ABOUT_TECH_TAGS.map((tag) => (
                 <Tag key={tag}>{tag}</Tag>
               ))}

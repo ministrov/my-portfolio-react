@@ -181,20 +181,57 @@
     padding-bottom: 4rem;
     border-radius: 16px;
   }
+
+  /* Мобилка — как форма в T22: карточка снята, строки лежат прямо на фоне
+     страницы и разделены линией цвета полей формы (#cfd7e1) */
+  .advantages__list {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .advantages__item:not(:last-child) {
+    border-bottom-color: #cfd7e1;
+  }
+
+  /* Строки без карточки: больше воздуха по вертикали и между иконкой и
+     текстом. Отступы заданы на всех трёх размерах, чтобы перебить ≤ 1024 */
+  .advantages__item {
+    gap: 1rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .advantages__item:first-child {
+    padding-top: 0;
+  }
+
+  /* Текст крупнее: 16 → 18 px; селекторы те же, что у правила ≤ 1024,
+     чтобы перебить его по специфичности */
+  .advantages__item-text,
+  .advantages__item:nth-child(1) .advantages__item-text,
+  .advantages__item:nth-child(6) .advantages__item-text {
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  /* Плитка под иконкой — часть карточки: без неё иконка остаётся голой,
+     как соцсети в мобильных рядах T24; сама иконка крупнее — 36 px */
+  .advantages__item-img {
+    width: auto;
+    height: auto;
+    padding: 0;
+    font-size: 36px;
+    background-color: transparent;
+    border-radius: 0;
+  }
 }
 
 @media screen and (max-width: 568px) {
   .advantages__list {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-
-  .advantages__item {
-    padding-top: 14px;
-  }
-
-  .advantages__item:first-child {
-    padding-top: 0;
   }
 }
 

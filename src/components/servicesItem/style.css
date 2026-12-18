@@ -79,8 +79,10 @@
   font-size: clamp(2rem, 5vw, 3.5rem);
 }
 
+/* Описание флагмана — на той же ступени Body (1rem), что у остальных строк:
+   флагман выделяется только именем. Прежние 1.125rem на мобилке ≤ 475 не
+   сужались и давали 18 px против 15 px у соседей */
 .services__row:first-child .services__description {
-  font-size: 1.125rem;
   max-width: 65ch;
 }
 
@@ -163,18 +165,16 @@
     display: none;
   }
 
+  .services__row-main {
+    row-gap: 1rem;
+  }
+
   .services__name {
     font-size: 1.5rem;
   }
 
   .services__row:first-child .services__name {
     font-size: 1.8rem;
-  }
-}
-
-@media screen and (max-width: 475px) {
-  .services__description {
-    font-size: 0.9375rem;
   }
 }
 

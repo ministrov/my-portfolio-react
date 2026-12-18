@@ -13,8 +13,10 @@ import './style.css';
  * @returns {JSX.Element} Неупорядоченный список элементов социальных сетей.
  */
 const SocialList = ({ className = 'socials__list', variant = 'white' }) => {
+  // role="list" — при list-style: none (main.css) Safari + VoiceOver
+  // не объявляет список
   return (
-    <ul className={`socials ${className}`}>
+    <ul className={`socials ${className}`} role="list">
       {socials.map((social) => (
         <SocialItem key={social.name} social={social} variant={variant} />
       ))}

@@ -16,7 +16,6 @@
 /build
 /dist
 # сборка с source maps для npm run analyze
-/build-analyze
 
 # misc
 .DS_Store

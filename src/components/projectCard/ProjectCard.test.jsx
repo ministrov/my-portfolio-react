@@ -118,4 +118,13 @@ describe('ProjectCard', () => {
       screen.getByRole('link', { name: 'Демо проекта Вам Вода' })
     ).toBeInTheDocument();
   });
+
+  it('список инструментов объявлен списком: role="list"', () => {
+    mockDescriptionHeight(CLAMPED_HEIGHT);
+    const { container } = renderCard();
+
+    expect(
+      container.querySelector('.project-card__tools-list')
+    ).toHaveAttribute('role', 'list');
+  });
 });

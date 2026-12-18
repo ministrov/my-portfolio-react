@@ -130,4 +130,13 @@
   .cta-button__arrow {
     transition: none;
   }
+
+  /* Отключаем сам сдвиг стрелки, а не только transition:
+     при reduce-motion стрелка должна оставаться на месте
+     во всех вариантах — пилюля, блок, контур. */
+  .cta-button--pill:hover .cta-button__arrow,
+  .cta-button--block:hover .cta-button__arrow,
+  .cta-button--outline:hover .cta-button__arrow {
+    transform: none;
+  }
 }

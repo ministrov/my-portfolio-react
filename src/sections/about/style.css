@@ -124,6 +124,12 @@
 
 /* ───────────────────────── CTA ───────────────────────── */
 
+.about__link::after {
+  position: absolute;
+  content: '';
+  padding: 12px 0;
+}
+
 .about__link-box {
   margin-top: 0.5rem;
 }
@@ -220,6 +226,12 @@
 
   .about__left {
     flex-direction: column;
+    /* На ≤ 1104 у .about__left остаётся align-items: flex-start — в колонке
+       он сжимал заголовок до ширины текста, и text-align: center не давал
+       видимого эффекта: «Немного обо мне» прилипал к левому краю.
+       stretch возвращает детям всю колонку — заголовок по центру, как на
+       остальных секциях; карточка автора и так width: 100% */
+    align-items: stretch;
   }
 }
 

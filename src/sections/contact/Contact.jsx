@@ -49,7 +49,9 @@ const Contact = () => {
               {t('contactForm.info.subtitle')}
             </p>
 
-            <ul className="contact__info-list">
+            {/* role="list" — при list-style: none (main.css) Safari +
+                VoiceOver не объявляет список */}
+            <ul className="contact__info-list" role="list">
               <li className="contact__info-item">
                 <MdEmail aria-hidden="true" />
                 <CopyEmail

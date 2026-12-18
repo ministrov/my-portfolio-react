@@ -28,6 +28,14 @@ function randomGlyphFor(char) {
 }
 
 /**
+ * Глифы уже читаемого текста: все символы зафиксированы.
+ * @param {string} value - Текст для отображения.
+ * @returns {Array<{ char: string, locked: boolean }>} Символы с флагом «раскрыт».
+ */
+const plainGlyphs = (value) =>
+  Array.from(value).map((char) => ({ char, locked: true }));
+
+/**
  * Хук «декодирования» текста: символы раскрываются слева направо, а ещё не
  * зафиксированная часть мигает случайными символами того же алфавита до
  * своей очереди. При `loop: true` после полного раскрытия текст держится
@@ -48,6 +56,10 @@ function randomGlyphFor(char) {
  * @param {boolean} [options.active=true] - Идёт ли цикл прямо сейчас. При `false` (например,
  *   элемент вне вьюпорта) все таймеры останавливаются и текст замирает как есть, не тратя
  *   CPU/батарею на невидимую анимацию; при возврате в `true` цикл стартует заново с `delayMs`.
+ *
+ * При смене `text` (например, переключили язык интерфейса) глифы прежнего текста
+ * не показываются ни кадра: состояние сбрасывается во время рендера на новый
+ * текст, после чего расшифровка начинается заново с `delayMs`, как при монтировании.
  * @returns {Array<{ char: string, locked: boolean }>} Символы текста с флагом «уже раскрыт».
  *
  * @example
@@ -67,14 +79,25 @@ const useScrambleText = (
     active = true,
   } = {}
 ) => {
-  const [glyphs, setGlyphs] = useState(() =>
-    Array.from(text).map((char) => ({ char, locked: true }))
-  );
+  const [glyphState, setGlyphState] = useState(() => ({
+    text,
+    glyphs: plainGlyphs(text),
+  }));
   const isMountedRef = useRef(true);
+
+  // Текст сменился — состояние глифов принадлежит прежнему тексту, показывать
+  // его нельзя даже один кадр. Сброс во время рендера, а не в эффекте: эффект
+  // отработал бы после отрисовки кадра, и старые глифы успели бы мелькнуть.
+  // Это документированный паттерн React «adjust state during render»: setState
+  // выполняется только при расхождении текста, петли рендеров нет.
+  if (glyphState.text !== text) {
+    setGlyphState({ text, glyphs: plainGlyphs(text) });
+  }
+
+  const glyphs =
+    glyphState.text === text ? glyphState.glyphs : plainGlyphs(text);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia(REDUCED_MOTION_QUERY).matches
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches
   );
 
   useEffect(() => {
@@ -85,8 +108,6 @@ const useScrambleText = (
   }, []);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-
     const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
     const handleChange = (event) => setPrefersReducedMotion(event.matches);
 
@@ -95,10 +116,7 @@ const useScrambleText = (
   }, []);
 
   /** Готовый текст без анимации — то, что отдаётся при `prefers-reduced-motion` */
-  const finalGlyphs = useMemo(
-    () => Array.from(text).map((char) => ({ char, locked: true })),
-    [text]
-  );
+  const finalGlyphs = useMemo(() => plainGlyphs(text), [text]);
 
   useEffect(() => {
     if (prefersReducedMotion || !active) return undefined;
@@ -120,12 +138,13 @@ const useScrambleText = (
           Math.floor(elapsed / stepMs)
         );
 
-        setGlyphs(
-          nextChars.map((char, i) => ({
+        setGlyphState({
+          text,
+          glyphs: nextChars.map((char, i) => ({
             char: i < revealCount ? char : randomGlyphFor(char),
             locked: i < revealCount,
-          }))
-        );
+          })),
+        });
 
         if (revealCount >= nextChars.length) {
           clearInterval(interval);

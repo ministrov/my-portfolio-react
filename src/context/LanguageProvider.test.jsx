@@ -5,6 +5,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import i18n from '../utils/i18n/index';
 import { LOCAL_STORAGE_KEY } from '../const';
 import { useLanguage } from '../hooks/useLanguage';
+import { useLanguageContext } from './LanguageContext';
 import { LanguageProvider } from './LanguageProvider';
 
 /**
@@ -21,6 +22,24 @@ const Probe = () => {
       <output data-testid="search">{search}</output>
       <button type="button" onClick={toggleLang}>
         toggle
+      </button>
+    </>
+  );
+};
+
+/**
+ * Показывает язык и переключатель только через контекст: без хука-моста
+ * `useLanguage` и без `ToggleLang` в дереве. Так тест доказывает, что i18next
+ * переключает сам провайдер, а не компонент-переключатель.
+ */
+const ContextProbe = () => {
+  const { lang, toggleLang } = useLanguageContext();
+
+  return (
+    <>
+      <output data-testid="context-lang">{lang}</output>
+      <button type="button" onClick={toggleLang}>
+        toggle-context
       </button>
     </>
   );
@@ -92,6 +111,27 @@ describe('LanguageProvider и хук useLanguage', () => {
       expect(screen.getByTestId('search')).toHaveTextContent('?lang=en')
     );
     expect(localStorage.getItem(LOCAL_STORAGE_KEY)).toBe('en');
+    await waitFor(() => expect(i18n.language).toBe('en'));
+  });
+
+  // Регресс S03-T11: мост к i18next жил в `useLanguage`, и без `ToggleLang`
+  // в дереве смена языка до библиотеки не доходила.
+  it('переключает i18next без useLanguage и ToggleLang в дереве', async () => {
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={['/?lang=ru']}>
+          <LanguageProvider>
+            <ContextProbe />
+          </LanguageProvider>
+        </MemoryRouter>
+      </StrictMode>
+    );
+
+    await waitFor(() => expect(i18n.language).toBe('ru'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'toggle-context' }));
+
+    expect(screen.getByTestId('context-lang')).toHaveTextContent('en');
     await waitFor(() => expect(i18n.language).toBe('en'));
   });
 });

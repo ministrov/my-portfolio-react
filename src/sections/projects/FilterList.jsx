@@ -39,9 +39,11 @@ const FilterList = ({ filters, activeFilter, onFilterClick }) => {
           '--active-index': activeIndex,
         }}
       >
+        {/* role="list" — list-style: none скрывает список от VoiceOver */}
         <ul
           className="projects__filter-list"
           aria-label={t('filters.ariaLabel')}
+          role="list"
         >
           {filters.map((filter) => (
             <li key={filter.id} className="projects__filter-item">
