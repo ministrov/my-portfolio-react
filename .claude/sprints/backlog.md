@@ -237,6 +237,29 @@
   дев-ключ); runbook ротации в README нет. hCaptcha — виджет и клиентский пакет, а не тумблер в
   кабинете; включать в кабинете только после выката клиента, иначе форма (единственный канал
   заявок) перестанет отправлять (S05-T20 → S05-T21, перенесено в S06 2026-12-11).
+- **Lighthouse «Agentic Browsing»: ai-catalog.json невалиден — SPA-фолбэк отдаёт HTML вместо
+  JSON** (найдено пользователем перед выкладкой S05, 2026-12-18; Lighthouse на запущенном
+  локально `vite preview`, порт 4173, 452×857, `?lang=ru`). В категории Agentic Browsing
+  (Agent Discoverability) 3 из 4 проверок зелёные, упала проверка ARD-схемы: «Malformed JSON in
+  manifest: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON».
+  - **Причина:** манифеста в `public/` нет, а `vite preview` (`npm run prod`) отвечает на
+    неизвестные пути `index.html` с кодом 200 и `text/html`. Проверено лидом на превью (4174):
+    `/.well-known/ai-catalog.json`, `/ai-catalog.json`, `/.well-known/ard.json` — 200
+    `text/html`. На боевом сайте те же адреса — 404 `text/html` с той же страницей
+    (`ErrorDocument 404 /index.html` в `public/.htaccess`); что покажет Lighthouse на проде при
+    404, лид не проверял.
+  - В `index.html` нет ссылки rel=ai-catalog, в robots.txt нет строки Agentmap; `public/llms.txt`
+    есть и отдаётся как `text/plain`.
+  - **Контекст:** Agentic Resource Discovery (ARD) — предложение Google, Microsoft и Hugging
+    Face (объявлено 2026-06-17, статус Proposal, не в реестрах IANA). Аудит ARD-схемы появился
+    в Lighthouse 13.5 (~2026-09-18). Поиск Lighthouse: строка Agentmap в robots.txt, затем link
+    rel=ai-catalog, затем HTTP-заголовок Link, затем `/.well-known/ai-catalog.json`. По ARD
+    v0.91 канонический путь — `/.well-known/ard.json` и rel=ard; ai-catalog.json — устаревшее
+    имя, Lighthouse 13.5 проверяет ещё его (issue #17251).
+  - **Решить при планировании S06:** (а) манифест портфолио не нужен — статике без
+    callable-ресурсов (MCP, API, агентов) он ни к чему; тогда проверить Lighthouse на проде и не
+    давать `vite preview` отдавать 200 HTML на путь манифеста; (б) нужен — опубликовать
+    минимальный манифест по обоим путям и проверить валидатором ARD.
 
 ## Риски
 
