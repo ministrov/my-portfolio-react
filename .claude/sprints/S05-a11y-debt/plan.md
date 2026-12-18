@@ -620,3 +620,15 @@ color, opacity, transform`, `duration: 0.3s`, hover 1 → 0.8 → 1; кольц�
   неопытность, менять процесс не нужно. Цифры: 49 из 49 SP, junior — 11 раундов ревью на 6 задач
   (5 Request changes), план менялся девять раз. Дальше — мерж PR #197 и закрытие спринта
   (`chore/close-s05`).
+- 2026-12-18 — **закрытие S05.** PR #197 слит merge-коммитом `41aef226` (родители `febfbb34` и
+  `9d9cefca`); CI «Lint, test, build» на master зелёный
+  (https://github.com/ministrov/my-portfolio-react/actions/runs/50259867966). **Выкладка:**
+  боевой `antoshkindev.ru` отдаёт `assets/index-wqTWvLb7.js` и `assets/index-JA6yNNnq.css` — та же
+  сборка, что `npm run build` с кода S05 от 2026-12-18; проверено лидом `curl`: `/`, `/about`,
+  `/about/`, `/projects` — 200, неизвестный адрес — 404. Тестовая заявка через боевую форму и
+  мониторинг Better Stack лидом не проверялись. Ретро — [retro.md](retro.md): 49 из 49 SP, 20 из 20
+  задач, 254 теста. Кандидаты из журнала перенесены в [../backlog.md](../backlog.md) по областям
+  (pointer-drag ленты, `aria-live` в `CopyEmail`, `windowSize.height`, guard
+  `getSegmentScrollTop`, motion 15); закрытые в S05 пункты бэклога вычеркнуты с `→ S05-Txx`.
+  Скриншотов `baseline/*.png` не было — `baseline.md` остаётся с пометкой. Ветка закрытия
+  `chore/close-s05` от `41aef226`; пуш и PR — за пользователем.
